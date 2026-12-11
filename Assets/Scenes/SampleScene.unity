@@ -817,6 +817,10 @@ MonoBehaviour:
   duvarLayer:
     serializedVersion: 2
     m_Bits: 64
+  pSprite: {fileID: 1934359782}
+  col: {fileID: 2033186015}
+  kartopuScalecounter: 0
+  checkradius: 0.2
 --- !u!4 &2033186014
 Transform:
   m_ObjectHideFlags: 0

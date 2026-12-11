@@ -7,10 +7,18 @@ public class playermovement : MonoBehaviour
     public LayerMask duvarLayer;
 
     private Vector3 tarPos;
-
+    [SerializeField] private Transform pSprite;
+    [SerializeField] private BoxCollider2D col;
+    public int kartopuScalecounter = 0;
+    public int currentStage = 1;
+    private const int minStage = 1;
+    private const int maxStage = 3;
+    [SerializeField] private float checkradius = 0.2f;
+    private Vector3 checkOffset = Vector3.zero;
     private void Start()
     {
         tarPos = transform.position;
+        ApplyStage(currentStage);
     }
 
     private void Update()
@@ -35,8 +43,56 @@ public class playermovement : MonoBehaviour
         {
             Vector3 yeniHedef = tarPos + dir;
 
-            if (!Physics2D.OverlapCircle(yeniHedef, 0.2f, duvarLayer))
+            if (!Physics2D.OverlapCircle(yeniHedef + checkOffset, checkradius, duvarLayer))
+            {
                 tarPos = yeniHedef;
+                kartopuScalecounter++;
+            }
+        }
+        if(Input.GetKeyDown(KeyCode.Space))
+            ScaleUP();
+        if(Input.GetKeyDown(KeyCode.R))
+            ScaleDOWN();
+    }
+    private void ScaleUP()
+    {
+        if (currentStage >= maxStage)
+            return;
+
+        currentStage++;
+        ApplyStage(currentStage);
+    }
+
+    private void ScaleDOWN()
+    {
+        if (currentStage <= minStage)
+            return;
+
+        currentStage--;
+        ApplyStage(currentStage);
+    }
+
+    private void ApplyStage(int stage)
+    {
+        float size = stage;
+        float offset = (stage - 1) * 0.5f;
+
+        pSprite.localScale = new Vector3(size, size, 1f);
+        pSprite.localPosition = new Vector3(offset, offset, 0f);
+
+        checkOffset = new Vector3(offset, offset, 0f);
+
+        if (stage == 1)
+            checkradius = 0.2f;
+        else if (stage == 2)
+            checkradius = 0.9f;
+        else if (stage == 3)
+            checkradius = 1.4f;
+
+        if (col != null)
+        {
+            col.size = new Vector2(size, size);
+            col.offset = new Vector2(offset, offset);
         }
     }
 }
