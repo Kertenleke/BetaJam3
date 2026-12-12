@@ -21,7 +21,12 @@ public class ArkaPlanImport : AssetPostprocessor
         ti.textureCompression = TextureImporterCompression.Uncompressed;
         ti.mipmapEnabled = false;
         ti.alphaIsTransparency = true;
+        // Yazı arkası resimleri okunabilir olsun (oyun dolu kısmını kesip yazının etrafına oturtuyor)
+        if (yol.Contains("/YaziResimleri/")) ti.isReadable = true;
     }
+
+    // Ayarlar değişince bu klasörlerdeki resimler yeniden içeri alınsın
+    public override uint GetVersion() => 2;
 }
 
 // Üst menü: BetaJam3 > Arka Plan

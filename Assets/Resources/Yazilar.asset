@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3a2861ee7985e3140af65ba0a943ca2d, type: 3}
   m_Name: Yazilar
   m_EditorClassIdentifier: Assembly-CSharp::OyunYazilari
-  yaziSuresi: 10
+  yaziSuresi: 7
   leveller:
   - sahne: Level1
     ipucu: "W A S D : karakteri y\xFCr\xFCt\nKartopunu iterek mavi kareye g\xF6t\xFCr\nBO\u015ELUK bas\u0131l\u0131yken geri y\xFCr\xFC: kartopunu \xE7ek\nHer 6 harekette kartopu b\xFCy\xFCr\nR : ba\u015Ftan ba\u015Fla"
@@ -36,3 +36,8 @@ MonoBehaviour:
   oynaDugmesi: OYNA
   sesYazisi: SES
   cikisDugmesi: "\xC7IKI\u015E"
+  yaziArkaResmi: {fileID: 2800000, guid: 6c77c875b94a75d49b7c4cef934ea28a, type: 3}
+  resmiYaziyaSigdir: 1
+  resimKenari: 4
+  resimIcBosluk: {x: 5, y: 3}
+  yaziBoyutu: 3.5

@@ -261,6 +261,13 @@ public class LevelKurucu : MonoBehaviour
             Color renk = yazilar != null ? yazilar.yaziRengi : Color.white;
             renk.a *= a;
 
+            // Kutu modu: resmin dolu kısmı yazının etrafına oturtulur, yazı ekrana ve kutuya sığacak kadar küçültülür
+            if (yaziResmi != null && (yazilar == null || yazilar.resmiYaziyaSigdir))
+            {
+                KutuluYazi(ipucu, boyut, renk, konum, a, birim);
+                return;
+            }
+
             // Yazının arkasındaki resim (yazıyla birlikte solar)
             if (yaziResmi != null)
             {
@@ -286,6 +293,94 @@ public class LevelKurucu : MonoBehaviour
         Color baslikRengi = ekran == Ekran.Kaybettin ? kaybettinBaslikRengi : gecisBaslikRengi;
         YaziYaz(new Rect(0, Screen.height * 0.25f, Screen.width, Screen.height * 0.25f), ekranBaslik, Mathf.RoundToInt(14f * birim), baslikRengi);
         YaziYaz(new Rect(0, Screen.height * 0.5f, Screen.width, Screen.height * 0.3f), ekranAlt, Mathf.RoundToInt(5f * birim), Color.white);
+    }
+
+    // ---------- Resimli kutu içinde yazı ----------
+
+    private Texture2D kirpikResim;
+    private GUIStyle kutuStil;
+
+    // Resmin saydam olmayan kısmını keser (bir kere)
+    private Texture2D KirpikResim()
+    {
+        if (kirpikResim != null || yaziResmi == null) return kirpikResim;
+        if (!yaziResmi.isReadable) return kirpikResim = yaziResmi; // okunamıyorsa olduğu gibi kullan
+
+        var px = yaziResmi.GetPixels32();
+        int w = yaziResmi.width, h = yaziResmi.height;
+        int x0 = w, y0 = h, x1 = -1, y1 = -1;
+        for (int y = 0; y < h; y++)
+            for (int x = 0; x < w; x++)
+                if (px[y * w + x].a > 10)
+                {
+                    if (x < x0) x0 = x; if (x > x1) x1 = x;
+                    if (y < y0) y0 = y; if (y > y1) y1 = y;
+                }
+        if (x1 < 0) return kirpikResim = yaziResmi;
+
+        int cw = x1 - x0 + 1, ch = y1 - y0 + 1;
+        var t = new Texture2D(cw, ch, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
+        t.SetPixels(yaziResmi.GetPixels(x0, y0, cw, ch));
+        t.Apply();
+        return kirpikResim = t;
+    }
+
+    private void KutuluYazi(string yazi, float boyut, Color renk, float konum, float saydamlik, float birim)
+    {
+        var tex = KirpikResim();
+        int kenar = yazilar != null ? yazilar.resimKenari : 6;
+        Vector2 bosluk = (yazilar != null ? yazilar.resimIcBosluk : new Vector2(8f, 5f)) * birim;
+
+        // Yazı boyutunu ekrana sığacak kadar küçült
+        int fs = Mathf.Max(8, Mathf.RoundToInt(boyut * birim));
+        if (yazilar != null) { stil.font = yazilar.yaziTipi; stil.fontStyle = yazilar.kalin ? FontStyle.Bold : FontStyle.Normal; }
+        stil.wordWrap = false;
+        var icerik = new GUIContent(yazi);
+        Vector2 olcu;
+        float enGenis = Screen.width * 0.94f - bosluk.x * 2f;
+        float enYuksek = Screen.height * 0.9f - bosluk.y * 2f;
+        while (true)
+        {
+            stil.fontSize = fs;
+            olcu = stil.CalcSize(icerik);
+            if ((olcu.x <= enGenis && olcu.y <= enYuksek) || fs <= 8) break;
+            fs--;
+        }
+        stil.wordWrap = true;
+
+        // Kutu: yazı + iç boşluk; dikey konuma göre ama ekrandan taşmadan
+        float kw = olcu.x + bosluk.x * 2f, kh = olcu.y + bosluk.y * 2f;
+        float kx = (Screen.width - kw) / 2f;
+        float ky = Mathf.Clamp(Screen.height * konum - kh / 2f, 2f, Screen.height - kh - 2f);
+
+        if (kutuStil == null) kutuStil = new GUIStyle();
+        kutuStil.normal.background = tex;
+        kutuStil.border = new RectOffset(kenar, kenar, kenar, kenar);
+
+        // Kenarlar resim pikseli büyüklüğünde ölçeklensin diye oyun pikseli ölçeğinde çiz
+        var eskiMatris = GUI.matrix;
+        var eskiRenk = GUI.color;
+        GUI.matrix = Matrix4x4.Scale(new Vector3(birim, birim, 1f));
+        GUI.color = new Color(1f, 1f, 1f, saydamlik);
+        if (Event.current.type == EventType.Repaint)
+            kutuStil.Draw(new Rect(kx / birim, ky / birim, kw / birim, kh / birim), false, false, false, false);
+        GUI.matrix = eskiMatris;
+        GUI.color = eskiRenk;
+
+        YaziYazBoyutlu(new Rect(kx, ky, kw, kh), yazi, fs, renk);
+    }
+
+    private void YaziYazBoyutlu(Rect alan, string yazi, int fs, Color renk)
+    {
+        float golge = Mathf.Max(1f, fs / 12f);
+        if (yazilar == null || yazilar.golge)
+        {
+            Color gr = yazilar != null ? yazilar.golgeRengi : new Color(0f, 0f, 0f, 0.8f);
+            stil.normal.textColor = new Color(gr.r, gr.g, gr.b, gr.a * renk.a);
+            GUI.Label(new Rect(alan.x + golge, alan.y + golge, alan.width, alan.height), yazi, stil);
+        }
+        stil.normal.textColor = renk;
+        GUI.Label(alan, yazi, stil);
     }
 
     private void YaziYaz(Rect alan, string yazi, int boyut, Color renk)

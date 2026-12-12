@@ -25,8 +25,10 @@ public class Karakter : MonoBehaviour
     public playermovement kartopu;
 
     [Header("Renkler")]
+    [Tooltip("Açıksa her level'de kıyafet renkleri (bere, mont, pantolon) değişir; ten rengi hep doğal kalır")]
+    public bool kiyafetLevelegoreDegissin = true;
     public Color bereRengi = new Color(0.85f, 0.2f, 0.25f);
-    public Color tenRengi = new Color(1f, 0.82f, 0.66f);
+    public Color tenRengi = new Color(0.96f, 0.76f, 0.6f);
     public Color gozRengi = new Color(0.1f, 0.1f, 0.15f);
     public Color montRengi = new Color(0.2f, 0.45f, 0.85f);
     public Color bacakRengi = new Color(0.2f, 0.2f, 0.3f);
@@ -68,9 +70,33 @@ public class Karakter : MonoBehaviour
         Temizle();
     }
 
+    // Her level için canlı kıyafet renkleri: bere, mont, pantolon (ten rengi hep aynı ve doğal)
+    private static readonly Color[][] Kiyafetler =
+    {
+        new[] { new Color(0.85f, 0.15f, 0.2f), new Color(0.15f, 0.4f, 0.9f), new Color(0.15f, 0.17f, 0.3f) },  // Level1: kırmızı bere, mavi mont
+        new[] { new Color(0.1f, 0.65f, 0.25f), new Color(0.95f, 0.5f, 0.08f), new Color(0.35f, 0.2f, 0.1f) },  // Level2: yeşil bere, turuncu mont
+        new[] { new Color(1f, 0.8f, 0.05f), new Color(0.85f, 0.1f, 0.2f), new Color(0.2f, 0.2f, 0.22f) },      // Level3: sarı bere, kırmızı mont
+        new[] { new Color(0.55f, 0.2f, 0.85f), new Color(0.05f, 0.62f, 0.65f), new Color(0.1f, 0.1f, 0.12f) },  // Level4: mor bere, turkuaz mont
+        new[] { new Color(0.15f, 0.4f, 1f), new Color(1f, 0.75f, 0.05f), new Color(0.3f, 0.17f, 0.08f) },      // Level5: mavi bere, sarı mont
+    };
+
+    private void KiyafetiSec()
+    {
+        var m = System.Text.RegularExpressions.Regex.Match(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name, @"(\d+)");
+        int no = m.Success ? int.Parse(m.Groups[1].Value) : 1;
+        var k = Kiyafetler[(Mathf.Max(1, no) - 1) % Kiyafetler.Length];
+        bereRengi = k[0];
+        montRengi = k[1];
+        bacakRengi = k[2];
+        tenRengi = new Color(0.96f, 0.76f, 0.6f);
+        gozRengi = new Color(0.1f, 0.1f, 0.15f);
+        Ciz();
+    }
+
     private void Start()
     {
         if (!Application.isPlaying) return;
+        if (kiyafetLevelegoreDegissin) KiyafetiSec();
         if (kartopu == null) kartopu = FindAnyObjectByType<playermovement>();
 
         // Elde meşale + hafif karanlık, kamera karakteri yakından takip etsin

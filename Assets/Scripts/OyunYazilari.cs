@@ -46,6 +46,12 @@ public class OyunYazilari : ScriptableObject
     public Vector2 resimBoyutu = new Vector2(0.8f, 0.36f);
     [Tooltip("Açıksa resim en-boy oranını korur (sığdırılır), kapalıysa kutuya gerilir")]
     public bool resimOraniniKoru = true;
+    [Tooltip("AÇIK (önerilen): resmin dolu kısmı kesilip yazının etrafına kutu gibi oturtulur, yazı hiç taşmaz.\nKAPALI: resim olduğu gibi 'Resim Boyutu' kadar çizilir.")]
+    public bool resmiYaziyaSigdir = true;
+    [Tooltip("Kutu modunda resmin kenarlarının kalınlığı (resim pikseli). Kenarlar gerilmez, sadece ortası uzar.")]
+    public int resimKenari = 6;
+    [Tooltip("Kutu modunda yazı ile resmin kenarı arasındaki boşluk (oyun pikseli: x = yanlar, y = üst/alt)")]
+    public Vector2 resimIcBosluk = new Vector2(8f, 5f);
 
     [Header("KAYBETTİN EKRANI")]
     public string kaybettinBaslik = "KAYBETTİN!";
