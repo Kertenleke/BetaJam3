@@ -1,0 +1,5 @@
+Level başındaki yazıların ARKASINA koyacağın resimleri bu klasöre at (PNG önerilir).
+
+Sonra: BetaJam3 > Yazıları Düzenle > "Yazi Arka Resmi" kutusuna resmi sürükle.
+Sadece bir levelde farklı resim istersen: Leveller listesinde o levelin "Resim" kutusuna sürükle.
+Resim, yazıyla birlikte kaybolur.

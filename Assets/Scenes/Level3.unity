@@ -229,7 +229,7 @@ Transform:
   m_GameObject: {fileID: 271929703}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 42.5, y: 13, z: 0}
+  m_LocalPosition: {x: 42.5, y: 12, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -247,7 +247,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a85689d1c0e8214fb2f9b86a5b5b48a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Odun
-  boyut: {x: 19, y: 2}
+  boyut: {x: 19, y: 4}
   pixelsPerUnit: 1
   renk: {r: 0.55, g: 0.34, b: 0.17, a: 1}
   koyuRenk: {r: 0.36, g: 0.21, b: 0.1, a: 1}
@@ -542,7 +542,7 @@ Transform:
   m_GameObject: {fileID: 335415088}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -33, y: -24, z: 0}
+  m_LocalPosition: {x: -34, y: -23, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -560,7 +560,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a85689d1c0e8214fb2f9b86a5b5b48a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Odun
-  boyut: {x: 2, y: 24}
+  boyut: {x: 4, y: 24}
   pixelsPerUnit: 1
   renk: {r: 0.55, g: 0.34, b: 0.17, a: 1}
   koyuRenk: {r: 0.36, g: 0.21, b: 0.1, a: 1}
@@ -698,7 +698,7 @@ Transform:
   m_GameObject: {fileID: 410474672}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -13.5, y: 13, z: 0}
+  m_LocalPosition: {x: -13.5, y: 12, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -716,7 +716,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a85689d1c0e8214fb2f9b86a5b5b48a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Odun
-  boyut: {x: 5, y: 2}
+  boyut: {x: 5, y: 4}
   pixelsPerUnit: 1
   renk: {r: 0.55, g: 0.34, b: 0.17, a: 1}
   koyuRenk: {r: 0.36, g: 0.21, b: 0.1, a: 1}
@@ -1209,7 +1209,7 @@ Transform:
   m_GameObject: {fileID: 827395752}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -51, y: 1, z: 0}
+  m_LocalPosition: {x: -51, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1227,7 +1227,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a85689d1c0e8214fb2f9b86a5b5b48a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Odun
-  boyut: {x: 2, y: 26}
+  boyut: {x: 4, y: 26}
   pixelsPerUnit: 1
   renk: {r: 0.55, g: 0.34, b: 0.17, a: 1}
   koyuRenk: {r: 0.36, g: 0.21, b: 0.1, a: 1}
@@ -1576,7 +1576,7 @@ Transform:
   m_GameObject: {fileID: 1250944202}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -33, y: 1, z: 0}
+  m_LocalPosition: {x: -34, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1594,7 +1594,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a85689d1c0e8214fb2f9b86a5b5b48a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Odun
-  boyut: {x: 2, y: 26}
+  boyut: {x: 4, y: 26}
   pixelsPerUnit: 1
   renk: {r: 0.55, g: 0.34, b: 0.17, a: 1}
   koyuRenk: {r: 0.36, g: 0.21, b: 0.1, a: 1}
@@ -1732,7 +1732,7 @@ Transform:
   m_GameObject: {fileID: 1361822852}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 25.5, y: 13, z: 0}
+  m_LocalPosition: {x: 25.5, y: 12, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1750,7 +1750,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a85689d1c0e8214fb2f9b86a5b5b48a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Odun
-  boyut: {x: 19, y: 2}
+  boyut: {x: 19, y: 4}
   pixelsPerUnit: 1
   renk: {r: 0.55, g: 0.34, b: 0.17, a: 1}
   koyuRenk: {r: 0.36, g: 0.21, b: 0.1, a: 1}
@@ -1888,7 +1888,7 @@ Transform:
   m_GameObject: {fileID: 1362633286}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -8.5, y: -11, z: 0}
+  m_LocalPosition: {x: -8.5, y: -12, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1906,7 +1906,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a85689d1c0e8214fb2f9b86a5b5b48a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Odun
-  boyut: {x: 19, y: 2}
+  boyut: {x: 19, y: 4}
   pixelsPerUnit: 1
   renk: {r: 0.55, g: 0.34, b: 0.17, a: 1}
   koyuRenk: {r: 0.36, g: 0.21, b: 0.1, a: 1}
@@ -2044,7 +2044,7 @@ Transform:
   m_GameObject: {fileID: 1384983199}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 17, y: 1, z: 0}
+  m_LocalPosition: {x: 17, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2062,7 +2062,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a85689d1c0e8214fb2f9b86a5b5b48a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Odun
-  boyut: {x: 2, y: 26}
+  boyut: {x: 4, y: 26}
   pixelsPerUnit: 1
   renk: {r: 0.55, g: 0.34, b: 0.17, a: 1}
   koyuRenk: {r: 0.36, g: 0.21, b: 0.1, a: 1}
@@ -2200,7 +2200,7 @@ Transform:
   m_GameObject: {fileID: 1459523169}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 35, y: -24, z: 0}
+  m_LocalPosition: {x: 34, y: -23, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2218,7 +2218,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a85689d1c0e8214fb2f9b86a5b5b48a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Odun
-  boyut: {x: 2, y: 24}
+  boyut: {x: 4, y: 24}
   pixelsPerUnit: 1
   renk: {r: 0.55, g: 0.34, b: 0.17, a: 1}
   koyuRenk: {r: 0.36, g: 0.21, b: 0.1, a: 1}
@@ -2356,7 +2356,7 @@ Transform:
   m_GameObject: {fileID: 1513477583}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -51, y: 22, z: 0}
+  m_LocalPosition: {x: -51, y: 23, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2374,7 +2374,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a85689d1c0e8214fb2f9b86a5b5b48a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Odun
-  boyut: {x: 2, y: 24}
+  boyut: {x: 4, y: 24}
   pixelsPerUnit: 1
   renk: {r: 0.55, g: 0.34, b: 0.17, a: 1}
   koyuRenk: {r: 0.36, g: 0.21, b: 0.1, a: 1}
@@ -2543,7 +2543,7 @@ Transform:
   m_GameObject: {fileID: 1690044776}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -17, y: 22, z: 0}
+  m_LocalPosition: {x: -17, y: 23, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2561,7 +2561,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a85689d1c0e8214fb2f9b86a5b5b48a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Odun
-  boyut: {x: 2, y: 24}
+  boyut: {x: 4, y: 24}
   pixelsPerUnit: 1
   renk: {r: 0.55, g: 0.34, b: 0.17, a: 1}
   koyuRenk: {r: 0.36, g: 0.21, b: 0.1, a: 1}
@@ -2699,7 +2699,7 @@ Transform:
   m_GameObject: {fileID: 1729183152}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -17, y: 1, z: 0}
+  m_LocalPosition: {x: -17, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2717,7 +2717,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a85689d1c0e8214fb2f9b86a5b5b48a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Odun
-  boyut: {x: 2, y: 26}
+  boyut: {x: 4, y: 26}
   pixelsPerUnit: 1
   renk: {r: 0.55, g: 0.34, b: 0.17, a: 1}
   koyuRenk: {r: 0.36, g: 0.21, b: 0.1, a: 1}
@@ -2855,7 +2855,7 @@ Transform:
   m_GameObject: {fileID: 1799159663}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 8.5, y: 13, z: 0}
+  m_LocalPosition: {x: 8.5, y: 12, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2873,7 +2873,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a85689d1c0e8214fb2f9b86a5b5b48a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Odun
-  boyut: {x: 19, y: 2}
+  boyut: {x: 19, y: 4}
   pixelsPerUnit: 1
   renk: {r: 0.55, g: 0.34, b: 0.17, a: 1}
   koyuRenk: {r: 0.36, g: 0.21, b: 0.1, a: 1}
@@ -3103,7 +3103,7 @@ Transform:
   m_GameObject: {fileID: 1941681353}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 43.5, y: -11, z: 0}
+  m_LocalPosition: {x: 42.5, y: -12, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3121,7 +3121,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a85689d1c0e8214fb2f9b86a5b5b48a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Odun
-  boyut: {x: 19, y: 2}
+  boyut: {x: 19, y: 4}
   pixelsPerUnit: 1
   renk: {r: 0.55, g: 0.34, b: 0.17, a: 1}
   koyuRenk: {r: 0.36, g: 0.21, b: 0.1, a: 1}
@@ -3688,7 +3688,7 @@ Transform:
   m_GameObject: {fileID: 2066424145}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 8.5, y: -11, z: 0}
+  m_LocalPosition: {x: 8.5, y: -12, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3706,7 +3706,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a85689d1c0e8214fb2f9b86a5b5b48a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Odun
-  boyut: {x: 19, y: 2}
+  boyut: {x: 19, y: 4}
   pixelsPerUnit: 1
   renk: {r: 0.55, g: 0.34, b: 0.17, a: 1}
   koyuRenk: {r: 0.36, g: 0.21, b: 0.1, a: 1}

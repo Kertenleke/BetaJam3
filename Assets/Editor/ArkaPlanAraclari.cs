@@ -11,7 +11,8 @@ public class ArkaPlanImport : AssetPostprocessor
 {
     private void OnPreprocessTexture()
     {
-        if (!assetPath.Replace('\\', '/').Contains("/ArkaPlan/")) return;
+        string yol = assetPath.Replace('\\', '/');
+        if (!yol.Contains("/ArkaPlan/") && !yol.Contains("/YaziResimleri/")) return;
         var ti = (TextureImporter)assetImporter;
         ti.textureType = TextureImporterType.Sprite;
         ti.spriteImportMode = SpriteImportMode.Single;

@@ -29,12 +29,27 @@ public class AnaMenu : MonoBehaviour
     public bool cikisDugmesi = true;
 
     private GUIStyle baslikStil, yaziStil, dugmeStil;
+    private Font yaziTipi;
+    private bool kalin = true;
     private Texture2D dugmeTex, dugmeUzerindeTex, cubukTex, dolguTex, topTex;
     private float ses;
 
     private void Start()
     {
         ses = SesAyari.Seviye;
+
+        // Bütün yazılar tek dosyada: BetaJam3 > Yazıları Düzenle
+        var y = OyunYazilari.Yukle();
+        if (y != null)
+        {
+            oyunAdi = y.oyunAdi;
+            altBaslik = y.altBaslik;
+            oynaYazisi = y.oynaDugmesi;
+            sesYazisi = y.sesYazisi;
+            cikisYazisi = y.cikisDugmesi;
+            yaziTipi = y.yaziTipi;
+            kalin = y.kalin;
+        }
     }
 
     private void Update()
@@ -75,6 +90,7 @@ public class AnaMenu : MonoBehaviour
             fontSize = Mathf.RoundToInt(16 * birim)
         };
         baslikStil.normal.textColor = baslikRengi;
+        baslikStil.font = yaziStil_font();
 
         yaziStil = new GUIStyle(GUI.skin.label)
         {
@@ -83,6 +99,8 @@ public class AnaMenu : MonoBehaviour
             fontSize = Mathf.RoundToInt(4.5f * birim)
         };
         yaziStil.normal.textColor = yaziRengi;
+        yaziStil.font = yaziStil_font();
+        if (!kalin) { baslikStil.fontStyle = FontStyle.Normal; yaziStil.fontStyle = FontStyle.Normal; }
 
         dugmeStil = new GUIStyle(GUI.skin.button)
         {
@@ -90,6 +108,7 @@ public class AnaMenu : MonoBehaviour
             fontStyle = FontStyle.Bold,
             fontSize = Mathf.RoundToInt(6 * birim)
         };
+        dugmeStil.font = yaziStil_font();
         dugmeStil.normal.background = dugmeTex;
         dugmeStil.hover.background = dugmeUzerindeTex;
         dugmeStil.active.background = dugmeUzerindeTex;
@@ -144,6 +163,8 @@ public class AnaMenu : MonoBehaviour
             }
         }
     }
+
+    private Font yaziStil_font() => yaziTipi;
 
     private static Texture2D Duz(Color c)
     {

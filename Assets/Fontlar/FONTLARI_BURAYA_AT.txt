@@ -1,0 +1,4 @@
+Yazı tiplerini (.ttf veya .otf) bu klasöre at.
+
+Sonra: BetaJam3 > Yazıları Düzenle > "Yazi Tipi" kutusuna fontu sürükle.
+Piksel art oyun için piksel font önerilir.

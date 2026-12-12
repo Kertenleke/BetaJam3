@@ -57,9 +57,36 @@ public class LevelKurucu : MonoBehaviour
     private string ekranBaslik = "";
     private string ekranAlt = "";
 
+    // Yazılar dosyasından (Assets/Resources/Yazilar.asset) gelen ayarlar
+    [HideInInspector] public string hedefeSigmiyorYazisi = "Kartopu hedefe sığmayacak kadar büyük!\nLazerde biraz küçült.";
+    [Tooltip("Level başındaki yazı kaç saniye sonra kaybolsun (Yazilar dosyası varsa oradaki değer kullanılır)")]
+    public float yaziSuresi = 10f;
+    private float baslangicZamani;
+    private OyunYazilari yazilar;
+    private Texture2D yaziResmi;
+
     private void Awake()
     {
         Instance = this;
+        baslangicZamani = Time.time;
+
+        // Bütün yazılar tek dosyada: BetaJam3 > Yazıları Düzenle
+        var y = OyunYazilari.Yukle();
+        if (y != null)
+        {
+            string sahneYazisi = y.Ipucu(SceneManager.GetActiveScene().name);
+            if (sahneYazisi != null) ipucu = sahneYazisi;
+            yaziSuresi = y.yaziSuresi;
+            kaybettinBaslik = y.kaybettinBaslik;
+            kaybettinAlt = y.cokBuyuduYazisi;
+            eridiAlt = y.eridiYazisi;
+            gecisAlt = y.gecisYazisi;
+            bittiBaslik = y.bittiBaslik;
+            bittiAlt = y.bittiYazisi;
+            hedefeSigmiyorYazisi = y.hedefeSigmiyorYazisi;
+            yazilar = y;
+            yaziResmi = y.Resim(SceneManager.GetActiveScene().name);
+        }
 
         if (ipucuYazisi != null)
         {
@@ -75,8 +102,25 @@ public class LevelKurucu : MonoBehaviour
         if (Instance == this) Instance = null;
     }
 
+    // Level başındaki yazının görünürlüğü: süre dolunca son 1 saniyede solup kaybolur
+    private float IpucuSaydamligi()
+    {
+        if (yaziSuresi <= 0f) return 1f;
+        float kalan = yaziSuresi - (Time.time - baslangicZamani);
+        return Mathf.Clamp01(kalan);
+    }
+
     private void Update()
     {
+        if (ipucuYazisi != null && ipucuYazisi.gameObject.activeSelf && ekran == Ekran.Yok)
+        {
+            float a = IpucuSaydamligi();
+            var c = ipucuYazisi.color;
+            c.a = a;
+            ipucuYazisi.color = c;
+            if (a <= 0f) ipucuYazisi.gameObject.SetActive(false);
+        }
+
         var kb = Keyboard.current;
         if (kb != null && kb.rKey.wasPressedThisFrame)
             YenidenBaslat();
@@ -193,7 +237,7 @@ public class LevelKurucu : MonoBehaviour
                 Mathf.RoundToInt(5f * b), new Color(1f, 0.85f, 0.4f));
         }
 
-        bool ipucuYedek = ipucuYazisi == null && ekran == Ekran.Yok && !string.IsNullOrEmpty(ipucu);
+        bool ipucuYedek = ipucuYazisi == null && ekran == Ekran.Yok && !string.IsNullOrEmpty(ipucu) && IpucuSaydamligi() > 0f;
         bool ekranYedek = ekranPaneli == null && ekran != Ekran.Yok;
         if (!ipucuYedek && !ekranYedek) return;
 
@@ -211,8 +255,26 @@ public class LevelKurucu : MonoBehaviour
 
         if (ipucuYedek)
         {
-            var alan = new Rect(0, Screen.height * 0.55f, Screen.width, Screen.height * 0.35f);
-            YaziYaz(alan, ipucu, Mathf.RoundToInt(5f * birim), Color.white);
+            float a = IpucuSaydamligi();
+            float konum = yazilar != null ? yazilar.dikeyKonum : 0.72f;
+            float boyut = yazilar != null ? yazilar.yaziBoyutu : 5f;
+            Color renk = yazilar != null ? yazilar.yaziRengi : Color.white;
+            renk.a *= a;
+
+            // Yazının arkasındaki resim (yazıyla birlikte solar)
+            if (yaziResmi != null)
+            {
+                Vector2 rb = yazilar != null ? yazilar.resimBoyutu : new Vector2(0.8f, 0.36f);
+                var r = new Rect(Screen.width * (1f - rb.x) / 2f, Screen.height * konum - Screen.height * rb.y / 2f,
+                    Screen.width * rb.x, Screen.height * rb.y);
+                var eskiRenk = GUI.color;
+                GUI.color = new Color(1f, 1f, 1f, a);
+                GUI.DrawTexture(r, yaziResmi, (yazilar == null || yazilar.resimOraniniKoru) ? ScaleMode.ScaleToFit : ScaleMode.StretchToFill);
+                GUI.color = eskiRenk;
+            }
+
+            var alan = new Rect(0, Screen.height * konum - Screen.height * 0.2f, Screen.width, Screen.height * 0.4f);
+            YaziYaz(alan, ipucu, Mathf.RoundToInt(boyut * birim), renk);
             return;
         }
 
@@ -228,11 +290,20 @@ public class LevelKurucu : MonoBehaviour
 
     private void YaziYaz(Rect alan, string yazi, int boyut, Color renk)
     {
+        if (yazilar != null)
+        {
+            stil.font = yazilar.yaziTipi;
+            stil.fontStyle = yazilar.kalin ? FontStyle.Bold : FontStyle.Normal;
+        }
         stil.fontSize = Mathf.Max(8, boyut);
         float golge = Mathf.Max(1f, boyut / 12f);
 
-        stil.normal.textColor = new Color(0f, 0f, 0f, 0.8f);
-        GUI.Label(new Rect(alan.x + golge, alan.y + golge, alan.width, alan.height), yazi, stil);
+        if (yazilar == null || yazilar.golge)
+        {
+            Color gr = yazilar != null ? yazilar.golgeRengi : new Color(0f, 0f, 0f, 0.8f);
+            stil.normal.textColor = new Color(gr.r, gr.g, gr.b, gr.a * renk.a);
+            GUI.Label(new Rect(alan.x + golge, alan.y + golge, alan.width, alan.height), yazi, stil);
+        }
         stil.normal.textColor = renk;
         GUI.Label(alan, yazi, stil);
     }

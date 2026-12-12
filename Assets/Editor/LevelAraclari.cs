@@ -160,11 +160,11 @@ public static class LevelAraclari
             buyumeAdim = 10,
             odunlar = new[]
             {
-                new Dik(26, 0, 2, 36),
-                new Dik(53, 34, 2, 36),
-                new Dik(53, 34, 30, 2),
-                new Dik(81, 34, 29, 2),
-                new Dik(111, 34, 17, 2), // dar geçit
+                new Dik(25, 0, 4, 36),
+                new Dik(52, 34, 4, 36),
+                new Dik(53, 33, 30, 4),
+                new Dik(81, 33, 29, 4),
+                new Dik(109, 33, 17, 4), // dar geçit
             },
             hedef = new Dik(64, 48, 9, 9),
             hedefEnBuyukCap = 12,
@@ -180,21 +180,21 @@ public static class LevelAraclari
             buyumeAdim = 10,
             odunlar = new[]
             {
-                new Dik(16, 22, 2, 26),
-                new Dik(33, 46, 2, 24),
-                new Dik(50, 22, 2, 26),
-                new Dik(84, 22, 2, 26),
-                new Dik(101, 46, 2, 24),
-                new Dik(16, 0, 2, 24),
-                new Dik(33, 22, 2, 26),
-                new Dik(50, 0, 2, 24),
-                new Dik(67, 22, 19, 2),
-                new Dik(50, 46, 19, 2),
-                new Dik(101, 46, 19, 2),
-                new Dik(84, 22, 19, 2),
-                new Dik(101, 22, 19, 2),
-                new Dik(67, 46, 19, 2),
-                new Dik(52, 22, 5, 2), // dar geçit
+                new Dik(15, 22, 4, 26),
+                new Dik(32, 46, 4, 24),
+                new Dik(49, 22, 4, 26),
+                new Dik(83, 22, 4, 26),
+                new Dik(100, 46, 4, 24),
+                new Dik(15, 0, 4, 24),
+                new Dik(32, 22, 4, 26),
+                new Dik(49, 0, 4, 24),
+                new Dik(67, 21, 19, 4),
+                new Dik(50, 45, 19, 4),
+                new Dik(101, 45, 19, 4),
+                new Dik(84, 21, 19, 4),
+                new Dik(101, 21, 19, 4),
+                new Dik(67, 45, 19, 4),
+                new Dik(52, 21, 5, 4), // dar geçit
             },
             hedef = new Dik(72, 31, 9, 9),
             hedefEnBuyukCap = 16,
@@ -211,28 +211,28 @@ public static class LevelAraclari
             buyumeAdim = 10,
             odunlar = new[]
             {
-                new Dik(84, 51, 2, 19),
-                new Dik(67, 17, 2, 19),
-                new Dik(101, 17, 2, 19),
-                new Dik(16, 34, 2, 19),
-                new Dik(84, 34, 2, 19),
-                new Dik(33, 34, 2, 19),
-                new Dik(67, 34, 2, 19),
-                new Dik(33, 17, 2, 19),
-                new Dik(50, 0, 2, 19),
-                new Dik(118, 0, 2, 19),
-                new Dik(67, 17, 19, 2),
-                new Dik(84, 34, 19, 2),
-                new Dik(16, 17, 19, 2),
-                new Dik(101, 51, 19, 2),
-                new Dik(50, 17, 19, 2),
-                new Dik(16, 51, 19, 2),
-                new Dik(33, 34, 19, 2),
-                new Dik(101, 34, 19, 2),
-                new Dik(50, 51, 19, 2),
-                new Dik(0, 17, 18, 2),
-                new Dik(118, 51, 18, 2),
-                new Dik(118, 53, 2, 7), // dar geçit
+                new Dik(83, 51, 4, 19),
+                new Dik(66, 17, 4, 19),
+                new Dik(100, 15, 4, 19),
+                new Dik(15, 34, 4, 19),
+                new Dik(83, 34, 4, 19),
+                new Dik(32, 34, 4, 19),
+                new Dik(66, 34, 4, 19),
+                new Dik(32, 17, 4, 19),
+                new Dik(49, 0, 4, 19),
+                new Dik(117, 0, 4, 19),
+                new Dik(67, 16, 19, 4),
+                new Dik(84, 33, 19, 4),
+                new Dik(16, 16, 19, 4),
+                new Dik(101, 50, 19, 4),
+                new Dik(50, 16, 19, 4),
+                new Dik(16, 50, 19, 4),
+                new Dik(33, 33, 19, 4),
+                new Dik(101, 33, 19, 4),
+                new Dik(50, 50, 19, 4),
+                new Dik(0, 16, 18, 4),
+                new Dik(118, 50, 18, 4),
+                new Dik(117, 53, 4, 7), // dar geçit
             },
             hedef = new Dik(123, 57, 9, 9),
             hedefEnBuyukCap = 20,
@@ -246,37 +246,37 @@ public static class LevelAraclari
             ad = "Level5",
             baslangic = new Vector2Int(6, 59),
             karakterBaslangic = new Vector2Int(1, 54),
-            buyumeAdim = 10,
+            buyumeAdim = 14,
             odunlar = new[]
             {
-                new Dik(84, 51, 2, 19),
-                new Dik(67, 17, 2, 19),
-                new Dik(101, 17, 2, 19),
-                new Dik(16, 34, 2, 19),
-                new Dik(50, 34, 2, 19),
-                new Dik(67, 51, 2, 19),
-                new Dik(50, 17, 2, 19),
-                new Dik(118, 17, 2, 19),
-                new Dik(67, 34, 2, 19),
-                new Dik(101, 34, 2, 19),
-                new Dik(33, 17, 2, 19),
-                new Dik(50, 0, 2, 19),
-                new Dik(118, 0, 2, 19),
-                new Dik(67, 17, 19, 2),
-                new Dik(84, 34, 19, 2),
-                new Dik(33, 51, 19, 2),
-                new Dik(16, 17, 19, 2),
-                new Dik(101, 51, 19, 2),
-                new Dik(84, 17, 19, 2),
-                new Dik(16, 51, 19, 2),
-                new Dik(0, 17, 18, 2),
-                new Dik(69, 34, 6, 2), // dar geçit
+                new Dik(83, 51, 4, 19),
+                new Dik(66, 17, 4, 19),
+                new Dik(100, 17, 4, 19),
+                new Dik(15, 34, 4, 19),
+                new Dik(49, 34, 4, 19),
+                new Dik(66, 51, 4, 19),
+                new Dik(49, 17, 4, 19),
+                new Dik(117, 17, 4, 19),
+                new Dik(66, 34, 4, 19),
+                new Dik(100, 34, 4, 19),
+                new Dik(32, 17, 4, 19),
+                new Dik(49, 0, 4, 19),
+                new Dik(117, 0, 4, 19),
+                new Dik(67, 16, 19, 4),
+                new Dik(84, 33, 19, 4),
+                new Dik(33, 50, 19, 4),
+                new Dik(16, 16, 19, 4),
+                new Dik(101, 50, 19, 4),
+                new Dik(84, 16, 19, 4),
+                new Dik(16, 50, 19, 4),
+                new Dik(0, 16, 18, 4),
+                new Dik(69, 33, 3, 4), // dar geçit
             },
             hedef = new Dik(89, 22, 9, 9),
             hedefEnBuyukCap = 20,
             isinlar = new[] { new Dik(69, 42, 14, 3, 1, 0) },
             buzlar = new[] { new Dik(55, 4, 55, 8) },
-            yiginlar = new[] { new Dik(110, 40, 5, 5), new Dik(40, 25, 5, 5) },
+            yiginlar = new[] { new Dik(40, 25, 5, 5) },
             ipucu = "Kar yığınları kartopunu büyütür!",
         },
     };
@@ -378,6 +378,7 @@ public static class LevelAraclari
             go.transform.SetParent(tasarim, false);
             go.transform.position = Merkez(d);
             go.AddComponent<Odun>().boyut = new Vector2Int(d.w, d.h);
+            go.transform.position = Merkez(d); // boyut verildikten sonra yeniden konumla (piksel kaymasın)
         }
 
         // Kapı
@@ -387,6 +388,7 @@ public static class LevelAraclari
             go.transform.SetParent(tasarim, false);
             go.transform.position = Merkez(v.kapi);
             go.AddComponent<Door>().boyut = new Vector2Int(v.kapi.w, v.kapi.h);
+            go.transform.position = Merkez(v.kapi);
         }
 
         // Hedef kare
@@ -398,6 +400,7 @@ public static class LevelAraclari
             var h = go.AddComponent<Hedef>();
             h.boyut = new Vector2Int(v.hedef.w, v.hedef.h);
             h.enBuyukCap = v.hedefEnBuyukCap;
+            go.transform.position = Merkez(v.hedef);
         }
 
         // Işınlar ve buzlar
@@ -413,6 +416,7 @@ public static class LevelAraclari
                 isin.uzunluk = yatay ? d.w : d.h;
                 isin.kalinlik = yatay ? d.h : d.w;
                 isin.yon = d.yon != Vector2Int.zero ? d.yon : (yatay ? Vector2Int.right : Vector2Int.down);
+                go.transform.position = Merkez(d);
             }
         if (v.buzlar != null)
             for (int i = 0; i < v.buzlar.Length; i++)
@@ -422,6 +426,7 @@ public static class LevelAraclari
                 go.transform.SetParent(tasarim, false);
                 go.transform.position = Merkez(d);
                 go.AddComponent<Buz>().boyut = new Vector2Int(d.w, d.h);
+                go.transform.position = Merkez(d);
             }
         if (v.yiginlar != null)
             for (int i = 0; i < v.yiginlar.Length; i++)
@@ -431,6 +436,7 @@ public static class LevelAraclari
                 go.transform.SetParent(tasarim, false);
                 go.transform.position = Merkez(d);
                 go.AddComponent<KarYigini>().boyut = new Vector2Int(d.w, d.h);
+                go.transform.position = Merkez(d);
             }
 
         EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());

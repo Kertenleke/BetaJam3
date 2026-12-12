@@ -31,6 +31,8 @@ public class playermovement : MonoBehaviour
     public Color karRengi = Color.white;
     [Tooltip("Kartopunun kenar rengi (açık zeminde görünsün diye koyu mavi)")]
     public Color kenarRenk = new Color(0.16f, 0.3f, 0.62f);
+    [Tooltip("Kartopunun altındaki gölgenin rengi (son değer saydamlık)")]
+    public Color golgeRengi = new Color(0.25f, 0.27f, 0.32f, 0.55f);
 
     [Header("Hareket")]
     [Tooltip("Kayma hızı (piksel / saniye).")]
@@ -220,7 +222,7 @@ public class playermovement : MonoBehaviour
                 if (!h.KabulEderMi(Cap))
                 {
                     if (LevelKurucu.Instance != null)
-                        LevelKurucu.Instance.KisaMesaj("Kartopu hedefe sığmayacak kadar büyük!\nLazerde biraz küçült.");
+                        LevelKurucu.Instance.KisaMesaj(LevelKurucu.Instance.hedefeSigmiyorYazisi);
                     return false;
                 }
                 hedef = h;
@@ -380,8 +382,47 @@ public class playermovement : MonoBehaviour
     }
 
     // Kartopunu piksel piksel çizer
+    private SpriteRenderer golgeSr;
+
+    // Kartopunun altında, biraz aşağıya taşan yassı gri gölge
+    private void GolgeCiz()
+    {
+        if (pSprite == null) return;
+        if (golgeSr == null)
+        {
+            var go = new GameObject("Golge");
+            go.transform.SetParent(transform, false);
+            golgeSr = go.AddComponent<SpriteRenderer>();
+        }
+
+        int w = Mathf.Max(3, Cap);
+        int h = Mathf.Max(2, Mathf.RoundToInt(Cap / 3f));
+        var tex = new Texture2D(w, h, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
+        var renkler = new Color[w * h];
+        float rx = w / 2f, ry = h / 2f;
+        for (int y = 0; y < h; y++)
+            for (int x = 0; x < w; x++)
+            {
+                float dx = (x + 0.5f - rx) / rx, dy = (y + 0.5f - ry) / ry;
+                renkler[y * w + x] = dx * dx + dy * dy <= 1.05f ? golgeRengi : Color.clear;
+            }
+        tex.SetPixels(renkler);
+        tex.Apply();
+
+        if (golgeSr.sprite != null)
+        {
+            Destroy(golgeSr.sprite.texture);
+            Destroy(golgeSr.sprite);
+        }
+        golgeSr.sprite = Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(0.5f, 0.5f), pixelsPerUnit);
+        golgeSr.sortingOrder = (sr != null ? sr.sortingOrder : 0) - 1;
+        // Gölge topun alt kenarından biraz aşağı taşsın
+        golgeSr.transform.localPosition = new Vector3(0f, (-yaricap + h / 2f - 1f) / pixelsPerUnit, 0f);
+    }
+
     private void TopuCiz()
     {
+        GolgeCiz();
         int cap = Cap;
         var tex = new Texture2D(cap, cap, TextureFormat.RGBA32, false)
         {

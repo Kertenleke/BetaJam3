@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a2861ee7985e3140af65ba0a943ca2d, type: 3}
+  m_Name: Yazilar
+  m_EditorClassIdentifier: Assembly-CSharp::OyunYazilari
+  yaziSuresi: 10
+  leveller:
+  - sahne: Level1
+    ipucu: "W A S D : karakteri y\xFCr\xFCt\nKartopunu iterek mavi kareye g\xF6t\xFCr\nBO\u015ELUK bas\u0131l\u0131yken geri y\xFCr\xFC: kartopunu \xE7ek\nHer 6 harekette kartopu b\xFCy\xFCr\nR : ba\u015Ftan ba\u015Fla"
+  - sahne: Level2
+    ipucu: "Lazerin \xFCst\xFCnde bekle: kartopu k\xFC\xE7\xFCl\xFCr\nAma \xE7ok k\xFC\xE7\xFCl\xFCrse erir!\nDar ge\xE7itten ancak k\xFC\xE7\xFCkken ge\xE7ebilirsin"
+  - sahne: Level3
+    ipucu: "Buzun \xFCst\xFCnde kartopu durmadan kayar!"
+  - sahne: Level4
+    ipucu: 
+  - sahne: Level5
+    ipucu: "Kar y\u0131\u011F\u0131nlar\u0131 kartopunu b\xFCy\xFCt\xFCr!"
+  kaybettinBaslik: "KAYBETT\u0130N :)"
+  cokBuyuduYazisi: "Kartopunu \xE7ok \nBa\u015Ftan ba\u015Fl\u0131yor..."
+  eridiYazisi: "Kartopu lazerde eridi!\nBa\u015Ftan ba\u015Fl\u0131yor..."
+  gecisYazisi: "Haz\u0131r ol!"
+  bittiBaslik: "TEBR\u0130KLER!"
+  bittiYazisi: "T\xFCm levelleri bitirdin\nMen\xFCye d\xF6nmek i\xE7in R'ye bas"
+  hedefeSigmiyorYazisi: "Kartopu hedefe s\u0131\u011Fmayacak kadar b\xFCy\xFCk!\nLazerde biraz k\xFC\xE7\xFClt."
+  oyunAdi: KARTOPU
+  altBaslik: "Kartopunu it, b\xFCy\xFCt, eritme!"
+  oynaDugmesi: OYNA
+  sesYazisi: SES
+  cikisDugmesi: "\xC7IKI\u015E"
