@@ -235,6 +235,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Hedef
   boyut: {x: 9, y: 9}
   enBuyukCap: 16
+  yiginlarGerekli: 0
   pixelsPerUnit: 1
   cerceveRengi: {r: 0.55, g: 0.85, b: 1, a: 1}
   icRengi: {r: 0.55, g: 0.85, b: 1, a: 0.18}
@@ -563,7 +564,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: -100
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 7d6d2ab847d84f141a638a148f7e57e0, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -585,7 +586,7 @@ Transform:
   m_GameObject: {fileID: 529083758}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1244,7 +1245,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   levelAdi: Level1
-  ipucu: "W A S D : karakteri y\xFCr\xFCt\nKartopunu iterek mavi kareye g\xF6t\xFCr\nBO\u015ELUK bas\u0131l\u0131yken geri y\xFCr\xFC: kartopunu \xE7ek\nHer 6 harekette kartopu b\xFCy\xFCr\nR : ba\u015Ftan ba\u015Fla"
+  ipucu: "W A S D : ile hareket et\nW+A / W+D kombinasyonlar\u0131yla \xE7apraz hareket et\nKar topunu \xE7ekmek i\xE7in space e bas\u0131l\u0131 tut ve hareket et"
   ekranSuresi: 1.8
   ipucuYazisi: {fileID: 0}
   ekranPaneli: {fileID: 0}
@@ -1253,7 +1254,7 @@ MonoBehaviour:
   ekranAltYazisi: {fileID: 0}
   kaybettinBaslik: "KAYBETT\u0130N!"
   kaybettinAlt: "Kartopu \xE7ok b\xFCy\xFCd\xFC, art\u0131k s\u0131\u011Fm\u0131yor\nBa\u015Ftan ba\u015Fl\u0131yor..."
-  eridiAlt: "Kartopu lazerde eridi!\nBa\u015Ftan ba\u015Fl\u0131yor..."
+  eridiAlt: "Kartopu fazla eridi\nBa\u015Ftan ba\u015Flan\u0131yor..."
   gecisAlt: "Haz\u0131r ol!"
   bittiBaslik: "TEBR\u0130KLER!"
   bittiAlt: "T\xFCm levelleri bitirdin\nBa\u015Ftan oynamak i\xE7in R'ye bas"
@@ -1261,6 +1262,9 @@ MonoBehaviour:
   kaybettinBaslikRengi: {r: 1, g: 0.35, b: 0.35, a: 1}
   gecisArkaPlan: {r: 0, g: 0, b: 0, a: 0.85}
   gecisBaslikRengi: {r: 0.75, g: 0.9, b: 1, a: 1}
+  yiginGerekliYazisi: "Hedef kilitli!\n\xD6nce kar y\u0131\u011F\u0131n\u0131n\u0131 topla."
+  hedefeSigmiyorYazisi: "Kartopu hedefe s\u0131\u011Fmayacak kadar b\xFCy\xFCk!\nLazerde biraz k\xFC\xE7\xFClt."
+  yaziSuresi: 10
 --- !u!1 &1355490320
 GameObject:
   m_ObjectHideFlags: 0
@@ -1297,13 +1301,13 @@ MonoBehaviour:
   oynanabilirGenislik: 136
   oynanabilirYukseklik: 70
   kartopu: {fileID: 2033186013}
+  kiyafetLevelegoreDegissin: 1
   bereRengi: {r: 0.5450981, g: 0.2705882, b: 0.07450981, a: 1}
   tenRengi: {r: 1, g: 0.82, b: 0.66, a: 1}
   gozRengi: {r: 0.5450981, g: 0, b: 0, a: 1}
   montRengi: {r: 0.1803922, g: 0.5450981, b: 0.3411765, a: 1}
   bacakRengi: {r: 0, g: 0, b: 0.49803922, a: 1}
-  tutmaTusu: 1
-  tutarkenRenk: {r: 1, g: 0.85, b: 0.45, a: 1}
+  cekmeTusu: 1
 --- !u!212 &1355490322
 SpriteRenderer:
   serializedVersion: 3
@@ -1541,7 +1545,8 @@ MonoBehaviour:
   buyumeAdimSayisi: 6
   buyumeMiktari: 1
   karRengi: {r: 1, g: 1, b: 1, a: 1}
-  kenarRenk: {r: 0.16, g: 0.3, b: 0.62, a: 1}
+  kenarRenk: {r: 0.62, g: 0.8, b: 1, a: 1}
+  golgeRengi: {r: 0.8, g: 0.83, b: 0.88, a: 0.5}
   kaymaHizi: 160
   duvarLayer:
     serializedVersion: 2

@@ -58,10 +58,17 @@ public class LevelKurucu : MonoBehaviour
     private string ekranAlt = "";
 
     // Yazılar dosyasından (Assets/Resources/Yazilar.asset) gelen ayarlar
+    [HideInInspector] public string yiginGerekliYazisi = "Hedef kilitli!\nÖnce kar yığınını topla.";
     [HideInInspector] public string hedefeSigmiyorYazisi = "Kartopu hedefe sığmayacak kadar büyük!\nLazerde biraz küçült.";
     [Tooltip("Level başındaki yazı kaç saniye sonra kaybolsun (Yazilar dosyası varsa oradaki değer kullanılır)")]
     public float yaziSuresi = 10f;
     private float baslangicZamani;
+
+    // Oyun boyunca hangi engellerin yazısı gösterildi (her engel türü için bir kere)
+    private static readonly System.Collections.Generic.HashSet<string> gosterilenEngeller = new System.Collections.Generic.HashSet<string>();
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void EngelleriSifirla() { gosterilenEngeller.Clear(); }
+    private Transform karakterT;
     private OyunYazilari yazilar;
     private Texture2D yaziResmi;
 
@@ -69,6 +76,7 @@ public class LevelKurucu : MonoBehaviour
     {
         Instance = this;
         baslangicZamani = Time.time;
+        if (GetComponent<BoyutGostergesi>() == null) gameObject.AddComponent<BoyutGostergesi>();
 
         // Bütün yazılar tek dosyada: BetaJam3 > Yazıları Düzenle
         var y = OyunYazilari.Yukle();
@@ -84,6 +92,7 @@ public class LevelKurucu : MonoBehaviour
             bittiBaslik = y.bittiBaslik;
             bittiAlt = y.bittiYazisi;
             hedefeSigmiyorYazisi = y.hedefeSigmiyorYazisi;
+            yiginGerekliYazisi = y.yiginGerekliYazisi;
             yazilar = y;
             yaziResmi = y.Resim(SceneManager.GetActiveScene().name);
         }
@@ -110,8 +119,62 @@ public class LevelKurucu : MonoBehaviour
         return Mathf.Clamp01(kalan);
     }
 
+    // Karakter bir engel türüne ilk kez yaklaşınca onun yazısını göster
+    private void EngelYazilariniKontrolEt()
+    {
+        if (yazilar == null || ekran != Ekran.Yok) return;
+        if (karakterT == null)
+        {
+            var k = FindAnyObjectByType<Karakter>();
+            if (k == null) return;
+            karakterT = k.transform;
+        }
+        // Başka bir yazı hâlâ ekrandaysa bitmesini bekle
+        if (!string.IsNullOrEmpty(ipucu) && IpucuSaydamligi() > 0f) return;
+
+        Vector2 p = karakterT.position;
+        float mesafe = yazilar.engelYaklasma;
+        if (Dene("lazer", yazilar.lazerYazisi, Isin.Hepsi, p, mesafe)) return;
+        if (Dene("buz", yazilar.buzYazisi, Buz.Hepsi, p, mesafe)) return;
+        if (Dene("karyigini", yazilar.karYiginiYazisi, KarYigini.Hepsi, p, mesafe)) return;
+        Dene("hedef", yazilar.hedefYazisi, Hedef.Hepsi, p, mesafe);
+    }
+
+    private bool Dene<T>(string anahtar, string yazi, System.Collections.Generic.List<T> liste, Vector2 p, float mesafe) where T : Component
+    {
+        if (string.IsNullOrEmpty(yazi) || gosterilenEngeller.Contains(anahtar)) return false;
+        foreach (var e in liste)
+        {
+            if (e == null || !e.gameObject.activeInHierarchy) continue;
+            var c = e.GetComponent<Collider2D>();
+            if (c == null) continue;
+            Vector2 en = c.bounds.ClosestPoint(p);
+            if (Vector2.Distance(en, p) <= mesafe)
+            {
+                gosterilenEngeller.Add(anahtar);
+                YaziGoster(yazi);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    // Level başındaki yazı kutusunda yeni bir yazı göster (aynı süre sonra kaybolur)
+    public void YaziGoster(string yazi)
+    {
+        ipucu = yazi;
+        baslangicZamani = Time.time;
+        if (ipucuYazisi != null)
+        {
+            ipucuYazisi.text = yazi;
+            ipucuYazisi.gameObject.SetActive(true);
+        }
+    }
+
     private void Update()
     {
+        EngelYazilariniKontrolEt();
+
         if (ipucuYazisi != null && ipucuYazisi.gameObject.activeSelf && ekran == Ekran.Yok)
         {
             float a = IpucuSaydamligi();

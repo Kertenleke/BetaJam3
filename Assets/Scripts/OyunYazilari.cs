@@ -24,6 +24,14 @@ public class OyunYazilari : ScriptableObject
     public float yaziSuresi = 10f;
     public LevelYazisi[] leveller;
 
+    [Header("ENGEL YAZILARI (karakter o engele İLK KEZ yaklaşınca bir kere çıkar)")]
+    [Tooltip("Karakter engele kaç piksel yaklaşınca yazı çıksın (meşale ışığı ~46 piksel)")]
+    public float engelYaklasma = 28f;
+    [TextArea(2, 6)] public string lazerYazisi = "Lazerin üstünde bekle: kartopu küçülür\nAma çok küçülürse erir!";
+    [TextArea(2, 6)] public string buzYazisi = "Buzun üstünde kartopu durmadan kayar!";
+    [TextArea(2, 6)] public string karYiginiYazisi = "Kar yığınını topla: kartopu büyür\nama gri hedef ancak öyle açılır!";
+    [TextArea(2, 6)] public string hedefYazisi = "";
+
     [Header("YAZI STİLİ (bütün yazılar)")]
     [Tooltip("Yazı tipi (.ttf / .otf). Assets/Fontlar klasörüne at, buraya sürükle. Boşsa Unity'nin varsayılanı.")]
     public Font yaziTipi;
@@ -66,6 +74,7 @@ public class OyunYazilari : ScriptableObject
     [TextArea(2, 4)] public string bittiYazisi = "Tüm levelleri bitirdin\nMenüye dönmek için R'ye bas";
 
     [Header("UYARILAR")]
+    [TextArea(2, 4)] public string yiginGerekliYazisi = "Hedef kilitli!\nÖnce kar yığınını topla.";
     [TextArea(2, 4)] public string hedefeSigmiyorYazisi = "Kartopu hedefe sığmayacak kadar büyük!\nLazerde biraz küçült.";
 
     [Header("GİRİŞ SAYFASI")]
@@ -74,6 +83,7 @@ public class OyunYazilari : ScriptableObject
     public string oynaDugmesi = "OYNA";
     public string sesYazisi = "SES";
     public string cikisDugmesi = "ÇIKIŞ";
+    public string geriDugmesi = "GERİ";
 
     private static OyunYazilari yuklenen;
 

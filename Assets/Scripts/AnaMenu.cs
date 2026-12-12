@@ -14,6 +14,7 @@ public class AnaMenu : MonoBehaviour
     public string oynaYazisi = "OYNA";
     public string sesYazisi = "SES";
     public string cikisYazisi = "ÇIKIŞ";
+    public string geriYazisi = "GERİ";
 
     [Header("Renkler")]
     public Color baslikRengi = new Color(0.16f, 0.3f, 0.62f);
@@ -29,6 +30,7 @@ public class AnaMenu : MonoBehaviour
     public bool cikisDugmesi = true;
 
     private GUIStyle baslikStil, yaziStil, dugmeStil;
+    private bool sesPaneliAcik;
     private Font yaziTipi;
     private bool kalin = true;
     private Texture2D dugmeTex, dugmeUzerindeTex, cubukTex, dolguTex, topTex;
@@ -47,6 +49,7 @@ public class AnaMenu : MonoBehaviour
             oynaYazisi = y.oynaDugmesi;
             sesYazisi = y.sesYazisi;
             cikisYazisi = y.cikisDugmesi;
+            geriYazisi = y.geriDugmesi;
             yaziTipi = y.yaziTipi;
             kalin = y.kalin;
         }
@@ -55,7 +58,13 @@ public class AnaMenu : MonoBehaviour
     private void Update()
     {
         var kb = Keyboard.current;
-        if (kb != null && (kb.enterKey.wasPressedThisFrame || kb.spaceKey.wasPressedThisFrame))
+        if (kb == null) return;
+        if (sesPaneliAcik)
+        {
+            if (kb.escapeKey.wasPressedThisFrame) sesPaneliAcik = false;
+            return;
+        }
+        if (kb.enterKey.wasPressedThisFrame || kb.spaceKey.wasPressedThisFrame)
             Oyna();
     }
 
@@ -129,13 +138,44 @@ public class AnaMenu : MonoBehaviour
         y += 10 * birim;
 
         float dw = 40 * birim, dh = 11 * birim;
+
+        // SES düğmesine basınca sadece ses ayarı paneli açılır
+        if (sesPaneliAcik)
+        {
+            SesPaneli(birim, ortaX, y);
+            return;
+        }
+
         if (GUI.Button(new Rect(ortaX - dw / 2, y, dw, dh), oynaYazisi, dugmeStil))
             Oyna();
-        y += dh + 5 * birim;
+        y += dh + 4 * birim;
 
-        // Ses ayarı: SES  [=====o----]  %70
-        GUI.Label(new Rect(ortaX - 40 * birim, y, 14 * birim, 6 * birim), sesYazisi, yaziStil);
-        Rect cubuk = new Rect(ortaX - 24 * birim, y + 2 * birim, 44 * birim, 2 * birim);
+        float sw = 30 * birim, sh = 8 * birim;
+        if (GUI.Button(new Rect(ortaX - sw / 2, y, sw, sh), sesYazisi, dugmeStil))
+            sesPaneliAcik = true;
+        y += sh + 3 * birim;
+
+        if (cikisDugmesi)
+        {
+            float cw = 30 * birim, ch = 8 * birim;
+            if (GUI.Button(new Rect(ortaX - cw / 2, y, cw, ch), cikisYazisi, dugmeStil))
+            {
+#if UNITY_EDITOR
+                UnityEditor.EditorApplication.isPlaying = false;
+#else
+                Application.Quit();
+#endif
+            }
+        }
+    }
+
+    // Ses ayarı paneli: başlık, kaydırma çubuğu (%), GERİ düğmesi
+    private void SesPaneli(float birim, float ortaX, float y)
+    {
+        GUI.Label(new Rect(0, y, Screen.width, 8 * birim), sesYazisi, yaziStil);
+        y += 11 * birim;
+
+        Rect cubuk = new Rect(ortaX - 26 * birim, y + 2 * birim, 44 * birim, 2 * birim);
         GUI.DrawTexture(cubuk, cubukTex);
         GUI.DrawTexture(new Rect(cubuk.x, cubuk.y, cubuk.width * ses, cubuk.height), dolguTex);
         float yeni = GUI.HorizontalSlider(new Rect(cubuk.x, y, cubuk.width, 6 * birim), ses, 0f, 1f, GUIStyle.none, GUIStyle.none);
@@ -148,20 +188,11 @@ public class AnaMenu : MonoBehaviour
             ses = yeni;
             SesAyari.Seviye = ses;
         }
-        y += 9 * birim;
+        y += 12 * birim;
 
-        if (cikisDugmesi)
-        {
-            float cw = 26 * birim, ch = 8 * birim;
-            if (GUI.Button(new Rect(ortaX - cw / 2, y, cw, ch), cikisYazisi, dugmeStil))
-            {
-#if UNITY_EDITOR
-                UnityEditor.EditorApplication.isPlaying = false;
-#else
-                Application.Quit();
-#endif
-            }
-        }
+        float gw = 30 * birim, gh = 8 * birim;
+        if (GUI.Button(new Rect(ortaX - gw / 2, y, gw, gh), geriYazisi, dugmeStil))
+            sesPaneliAcik = false;
     }
 
     private Font yaziStil_font() => yaziTipi;

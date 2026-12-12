@@ -17,13 +17,13 @@ MonoBehaviour:
   - sahne: Level1
     ipucu: "W A S D : karakteri y\xFCr\xFCt\nKartopunu iterek mavi kareye g\xF6t\xFCr\nBO\u015ELUK bas\u0131l\u0131yken geri y\xFCr\xFC: kartopunu \xE7ek\nHer 6 harekette kartopu b\xFCy\xFCr\nR : ba\u015Ftan ba\u015Fla"
   - sahne: Level2
-    ipucu: "Lazerin \xFCst\xFCnde bekle: kartopu k\xFC\xE7\xFCl\xFCr\nAma \xE7ok k\xFC\xE7\xFCl\xFCrse erir!\nDar ge\xE7itten ancak k\xFC\xE7\xFCkken ge\xE7ebilirsin"
+    ipucu: 
   - sahne: Level3
-    ipucu: "Buzun \xFCst\xFCnde kartopu durmadan kayar!"
+    ipucu: 
   - sahne: Level4
     ipucu: 
   - sahne: Level5
-    ipucu: "Kar y\u0131\u011F\u0131nlar\u0131 kartopunu b\xFCy\xFCt\xFCr!"
+    ipucu: 
   kaybettinBaslik: "KAYBETT\u0130N :)"
   cokBuyuduYazisi: "Kartopunu \xE7ok \nBa\u015Ftan ba\u015Fl\u0131yor..."
   eridiYazisi: "Kartopu lazerde eridi!\nBa\u015Ftan ba\u015Fl\u0131yor..."
@@ -41,3 +41,9 @@ MonoBehaviour:
   resimKenari: 4
   resimIcBosluk: {x: 5, y: 3}
   yaziBoyutu: 3.5
+  engelYaklasma: 28
+  lazerYazisi: "Lazerin \xFCst\xFCnde bekle: kartopu k\xFC\xE7\xFCl\xFCr\nAma \xE7ok k\xFC\xE7\xFCl\xFCrse erir!"
+  buzYazisi: "Buzun \xFCst\xFCnde kartopu durmadan kayar!"
+  karYiginiYazisi: "Kar y\u0131\u011F\u0131n\u0131n\u0131 topla: kartopu b\xFCy\xFCr\nama gri hedef ancak \xF6yle a\xE7\u0131l\u0131r!"
+  hedefYazisi: 
+  yiginGerekliYazisi: "Hedef kilitli!\n\xD6nce kar y\u0131\u011F\u0131n\u0131n\u0131 topla."

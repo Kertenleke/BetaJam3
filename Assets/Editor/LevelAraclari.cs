@@ -276,7 +276,7 @@ public static class LevelAraclari
             hedefEnBuyukCap = 20,
             isinlar = new[] { new Dik(69, 42, 14, 3, 1, 0) },
             buzlar = new[] { new Dik(55, 4, 55, 8) },
-            yiginlar = new[] { new Dik(40, 25, 5, 5) },
+            yiginlar = new[] { new Dik(60, 59, 5, 5) }, // toplanması şart (Hedef: Yiginlar Gerekli)
             ipucu = "Kar yığınları kartopunu büyütür!",
         },
     };

@@ -525,13 +525,13 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 17, y: 2}
-    newSize: {x: 17, y: 2}
+    oldSize: {x: 17, y: 4}
+    newSize: {x: 17, y: 4}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 17, y: 2}
+  m_Size: {x: 17, y: 4}
   m_EdgeRadius: 0
 --- !u!212 &593424165
 SpriteRenderer:
@@ -587,7 +587,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 17, y: 2}
+  m_Size: {x: 17, y: 4}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -789,13 +789,13 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 29, y: 2}
-    newSize: {x: 29, y: 2}
+    oldSize: {x: 29, y: 4}
+    newSize: {x: 29, y: 4}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 29, y: 2}
+  m_Size: {x: 29, y: 4}
   m_EdgeRadius: 0
 --- !u!212 &635063512
 SpriteRenderer:
@@ -851,7 +851,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 29, y: 2}
+  m_Size: {x: 29, y: 4}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -945,13 +945,13 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 2, y: 36}
-    newSize: {x: 2, y: 36}
+    oldSize: {x: 4, y: 36}
+    newSize: {x: 4, y: 36}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 2, y: 36}
+  m_Size: {x: 4, y: 36}
   m_EdgeRadius: 0
 --- !u!212 &677407404
 SpriteRenderer:
@@ -1007,7 +1007,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 2, y: 36}
+  m_Size: {x: 4, y: 36}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -1061,6 +1061,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Hedef
   boyut: {x: 9, y: 9}
   enBuyukCap: 12
+  yiginlarGerekli: 0
   pixelsPerUnit: 1
   cerceveRengi: {r: 0.55, g: 0.85, b: 1, a: 1}
   icRengi: {r: 0.55, g: 0.85, b: 1, a: 0.18}
@@ -1238,6 +1239,7 @@ MonoBehaviour:
   oynanabilirGenislik: 136
   oynanabilirYukseklik: 70
   kartopu: {fileID: 2033186013}
+  kiyafetLevelegoreDegissin: 1
   bereRengi: {r: 0.85, g: 0.2, b: 0.25, a: 1}
   tenRengi: {r: 1, g: 0.82, b: 0.66, a: 1}
   gozRengi: {r: 0.1, g: 0.1, b: 0.15, a: 1}
@@ -1364,7 +1366,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   levelAdi: Level2
-  ipucu: "Lazerin \xFCst\xFCnde bekle: kartopu k\xFC\xE7\xFCl\xFCr\nAma \xE7ok k\xFC\xE7\xFCl\xFCrse erir!\nDar ge\xE7itten ancak k\xFC\xE7\xFCkken ge\xE7ebilirsin"
+  ipucu: "Kartopunu eritmek i\xE7in lazere yakla\u015F\nDikkat fazla yakla\u015F\u0131rsan erirsin"
   ekranSuresi: 1.8
   ipucuYazisi: {fileID: 0}
   ekranPaneli: {fileID: 0}
@@ -1381,6 +1383,9 @@ MonoBehaviour:
   kaybettinBaslikRengi: {r: 1, g: 0.35, b: 0.35, a: 1}
   gecisArkaPlan: {r: 0, g: 0, b: 0, a: 0.85}
   gecisBaslikRengi: {r: 0.75, g: 0.9, b: 1, a: 1}
+  yiginGerekliYazisi: "Hedef kilitli!\n\xD6nce kar y\u0131\u011F\u0131n\u0131n\u0131 topla."
+  hedefeSigmiyorYazisi: "Kartopu hedefe s\u0131\u011Fmayacak kadar b\xFCy\xFCk!\nLazerde biraz k\xFC\xE7\xFClt."
+  yaziSuresi: 10
 --- !u!1 &1342417925
 GameObject:
   m_ObjectHideFlags: 0
@@ -1661,13 +1666,13 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 30, y: 2}
-    newSize: {x: 30, y: 2}
+    oldSize: {x: 30, y: 4}
+    newSize: {x: 30, y: 4}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 30, y: 2}
+  m_Size: {x: 30, y: 4}
   m_EdgeRadius: 0
 --- !u!212 &1760870386
 SpriteRenderer:
@@ -1723,7 +1728,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 30, y: 2}
+  m_Size: {x: 30, y: 4}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -1860,7 +1865,8 @@ MonoBehaviour:
   buyumeAdimSayisi: 10
   buyumeMiktari: 1
   karRengi: {r: 1, g: 1, b: 1, a: 1}
-  kenarRenk: {r: 0.16, g: 0.3, b: 0.62, a: 1}
+  kenarRenk: {r: 0.62, g: 0.8, b: 1, a: 1}
+  golgeRengi: {r: 0.8, g: 0.83, b: 0.88, a: 0.5}
   kaymaHizi: 160
   duvarLayer:
     serializedVersion: 2
@@ -2021,13 +2027,13 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 2, y: 36}
-    newSize: {x: 2, y: 36}
+    oldSize: {x: 4, y: 36}
+    newSize: {x: 4, y: 36}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 2, y: 36}
+  m_Size: {x: 4, y: 36}
   m_EdgeRadius: 0
 --- !u!212 &2090051072
 SpriteRenderer:
@@ -2083,7 +2089,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 2, y: 36}
+  m_Size: {x: 4, y: 36}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1

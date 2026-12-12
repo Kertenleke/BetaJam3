@@ -26,6 +26,14 @@ public class Mesale : MonoBehaviour
     public Color alevRengi2 = new Color(1f, 0.45f, 0.1f);
     public int pixelsPerUnit = 1;
 
+    [Header("Gölgeler")]
+    [Tooltip("Odunlar meşale ışığına göre gölge düşürsün mü")]
+    public bool odunGolgeleri = true;
+    [Range(0f, 1f)] public float golgeKoyulugu = 0.8f;
+
+    // Kartopunun çukur gölgesi ışığın tersine kaysın diye
+    public static Transform IsikKaynagi { get; private set; }
+
     private Light2D isik;
     private SpriteRenderer mesaleSr;
     private SpriteRenderer karakterSr;
@@ -77,6 +85,20 @@ public class Mesale : MonoBehaviour
         isik.pointLightOuterRadius = isikYaricapi / Mathf.Max(1, pixelsPerUnit);
         isik.pointLightInnerRadius = tamAydinlikYaricapi / Mathf.Max(1, pixelsPerUnit);
         isik.falloffIntensity = 0.6f;
+        IsikKaynagi = isikGo.transform;
+
+        // Odunlar meşaleye göre gölge düşürsün (karakter yürüdükçe gölgeler döner)
+        if (odunGolgeleri)
+        {
+            isik.shadowsEnabled = true;
+            isik.shadowIntensity = golgeKoyulugu;
+            foreach (var o in FindObjectsByType<Odun>(FindObjectsInactive.Exclude))
+            {
+                if (o.GetComponent<ShadowCaster2D>() != null) continue;
+                var sc = o.gameObject.AddComponent<ShadowCaster2D>();
+                sc.castingOption = ShadowCaster2D.ShadowCastingOptions.CastShadow; // odunun kendisi aydınlık kalsın
+            }
+        }
 
         KonumuAyarla();
     }

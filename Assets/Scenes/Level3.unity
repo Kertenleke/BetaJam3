@@ -289,13 +289,13 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 19, y: 2}
-    newSize: {x: 19, y: 2}
+    oldSize: {x: 19, y: 4}
+    newSize: {x: 19, y: 4}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 19, y: 2}
+  m_Size: {x: 19, y: 4}
   m_EdgeRadius: 0
 --- !u!212 &271929707
 SpriteRenderer:
@@ -351,7 +351,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 19, y: 2}
+  m_Size: {x: 19, y: 4}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -405,6 +405,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Hedef
   boyut: {x: 9, y: 9}
   enBuyukCap: 16
+  yiginlarGerekli: 0
   pixelsPerUnit: 1
   cerceveRengi: {r: 0.55, g: 0.85, b: 1, a: 1}
   icRengi: {r: 0.55, g: 0.85, b: 1, a: 0.18}
@@ -602,13 +603,13 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 2, y: 24}
-    newSize: {x: 2, y: 24}
+    oldSize: {x: 4, y: 24}
+    newSize: {x: 4, y: 24}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 2, y: 24}
+  m_Size: {x: 4, y: 24}
   m_EdgeRadius: 0
 --- !u!212 &335415092
 SpriteRenderer:
@@ -664,7 +665,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 2, y: 24}
+  m_Size: {x: 4, y: 24}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -758,13 +759,13 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 5, y: 2}
-    newSize: {x: 5, y: 2}
+    oldSize: {x: 5, y: 4}
+    newSize: {x: 5, y: 4}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 5, y: 2}
+  m_Size: {x: 5, y: 4}
   m_EdgeRadius: 0
 --- !u!212 &410474676
 SpriteRenderer:
@@ -820,7 +821,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 5, y: 2}
+  m_Size: {x: 5, y: 4}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -1269,13 +1270,13 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 2, y: 26}
-    newSize: {x: 2, y: 26}
+    oldSize: {x: 4, y: 26}
+    newSize: {x: 4, y: 26}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 2, y: 26}
+  m_Size: {x: 4, y: 26}
   m_EdgeRadius: 0
 --- !u!212 &827395756
 SpriteRenderer:
@@ -1331,7 +1332,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 2, y: 26}
+  m_Size: {x: 4, y: 26}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -1405,6 +1406,7 @@ MonoBehaviour:
   oynanabilirGenislik: 136
   oynanabilirYukseklik: 70
   kartopu: {fileID: 2033186013}
+  kiyafetLevelegoreDegissin: 1
   bereRengi: {r: 0.85, g: 0.2, b: 0.25, a: 1}
   tenRengi: {r: 1, g: 0.82, b: 0.66, a: 1}
   gozRengi: {r: 0.1, g: 0.1, b: 0.15, a: 1}
@@ -1531,7 +1533,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   levelAdi: Level3
-  ipucu: "Buzun \xFCst\xFCnde kartopu durmadan kayar!"
+  ipucu: "Kartopu buz zeminde h\u0131zl\u0131 hareket eder."
   ekranSuresi: 1.8
   ipucuYazisi: {fileID: 0}
   ekranPaneli: {fileID: 0}
@@ -1548,6 +1550,9 @@ MonoBehaviour:
   kaybettinBaslikRengi: {r: 1, g: 0.35, b: 0.35, a: 1}
   gecisArkaPlan: {r: 0, g: 0, b: 0, a: 0.85}
   gecisBaslikRengi: {r: 0.75, g: 0.9, b: 1, a: 1}
+  yiginGerekliYazisi: "Hedef kilitli!\n\xD6nce kar y\u0131\u011F\u0131n\u0131n\u0131 topla."
+  hedefeSigmiyorYazisi: "Kartopu hedefe s\u0131\u011Fmayacak kadar b\xFCy\xFCk!\nLazerde biraz k\xFC\xE7\xFClt."
+  yaziSuresi: 10
 --- !u!1 &1250944202
 GameObject:
   m_ObjectHideFlags: 0
@@ -1636,13 +1641,13 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 2, y: 26}
-    newSize: {x: 2, y: 26}
+    oldSize: {x: 4, y: 26}
+    newSize: {x: 4, y: 26}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 2, y: 26}
+  m_Size: {x: 4, y: 26}
   m_EdgeRadius: 0
 --- !u!212 &1250944206
 SpriteRenderer:
@@ -1698,7 +1703,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 2, y: 26}
+  m_Size: {x: 4, y: 26}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -1792,13 +1797,13 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 19, y: 2}
-    newSize: {x: 19, y: 2}
+    oldSize: {x: 19, y: 4}
+    newSize: {x: 19, y: 4}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 19, y: 2}
+  m_Size: {x: 19, y: 4}
   m_EdgeRadius: 0
 --- !u!212 &1361822856
 SpriteRenderer:
@@ -1854,7 +1859,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 19, y: 2}
+  m_Size: {x: 19, y: 4}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -1948,13 +1953,13 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 19, y: 2}
-    newSize: {x: 19, y: 2}
+    oldSize: {x: 19, y: 4}
+    newSize: {x: 19, y: 4}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 19, y: 2}
+  m_Size: {x: 19, y: 4}
   m_EdgeRadius: 0
 --- !u!212 &1362633290
 SpriteRenderer:
@@ -2010,7 +2015,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 19, y: 2}
+  m_Size: {x: 19, y: 4}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -2104,13 +2109,13 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 2, y: 26}
-    newSize: {x: 2, y: 26}
+    oldSize: {x: 4, y: 26}
+    newSize: {x: 4, y: 26}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 2, y: 26}
+  m_Size: {x: 4, y: 26}
   m_EdgeRadius: 0
 --- !u!212 &1384983203
 SpriteRenderer:
@@ -2166,7 +2171,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 2, y: 26}
+  m_Size: {x: 4, y: 26}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -2260,13 +2265,13 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 2, y: 24}
-    newSize: {x: 2, y: 24}
+    oldSize: {x: 4, y: 24}
+    newSize: {x: 4, y: 24}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 2, y: 24}
+  m_Size: {x: 4, y: 24}
   m_EdgeRadius: 0
 --- !u!212 &1459523173
 SpriteRenderer:
@@ -2322,7 +2327,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 2, y: 24}
+  m_Size: {x: 4, y: 24}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -2416,13 +2421,13 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 2, y: 24}
-    newSize: {x: 2, y: 24}
+    oldSize: {x: 4, y: 24}
+    newSize: {x: 4, y: 24}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 2, y: 24}
+  m_Size: {x: 4, y: 24}
   m_EdgeRadius: 0
 --- !u!212 &1513477587
 SpriteRenderer:
@@ -2478,7 +2483,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 2, y: 24}
+  m_Size: {x: 4, y: 24}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -2603,13 +2608,13 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 2, y: 24}
-    newSize: {x: 2, y: 24}
+    oldSize: {x: 4, y: 24}
+    newSize: {x: 4, y: 24}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 2, y: 24}
+  m_Size: {x: 4, y: 24}
   m_EdgeRadius: 0
 --- !u!212 &1690044780
 SpriteRenderer:
@@ -2665,7 +2670,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 2, y: 24}
+  m_Size: {x: 4, y: 24}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -2759,13 +2764,13 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 2, y: 26}
-    newSize: {x: 2, y: 26}
+    oldSize: {x: 4, y: 26}
+    newSize: {x: 4, y: 26}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 2, y: 26}
+  m_Size: {x: 4, y: 26}
   m_EdgeRadius: 0
 --- !u!212 &1729183156
 SpriteRenderer:
@@ -2821,7 +2826,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 2, y: 26}
+  m_Size: {x: 4, y: 26}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -2915,13 +2920,13 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 19, y: 2}
-    newSize: {x: 19, y: 2}
+    oldSize: {x: 19, y: 4}
+    newSize: {x: 19, y: 4}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 19, y: 2}
+  m_Size: {x: 19, y: 4}
   m_EdgeRadius: 0
 --- !u!212 &1799159667
 SpriteRenderer:
@@ -2977,7 +2982,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 19, y: 2}
+  m_Size: {x: 19, y: 4}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -3163,13 +3168,13 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 19, y: 2}
-    newSize: {x: 19, y: 2}
+    oldSize: {x: 19, y: 4}
+    newSize: {x: 19, y: 4}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 19, y: 2}
+  m_Size: {x: 19, y: 4}
   m_EdgeRadius: 0
 --- !u!212 &1941681357
 SpriteRenderer:
@@ -3225,7 +3230,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 19, y: 2}
+  m_Size: {x: 19, y: 4}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -3587,7 +3592,8 @@ MonoBehaviour:
   buyumeAdimSayisi: 10
   buyumeMiktari: 1
   karRengi: {r: 1, g: 1, b: 1, a: 1}
-  kenarRenk: {r: 0.16, g: 0.3, b: 0.62, a: 1}
+  kenarRenk: {r: 0.62, g: 0.8, b: 1, a: 1}
+  golgeRengi: {r: 0.8, g: 0.83, b: 0.88, a: 0.5}
   kaymaHizi: 160
   duvarLayer:
     serializedVersion: 2
@@ -3748,13 +3754,13 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 19, y: 2}
-    newSize: {x: 19, y: 2}
+    oldSize: {x: 19, y: 4}
+    newSize: {x: 19, y: 4}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 19, y: 2}
+  m_Size: {x: 19, y: 4}
   m_EdgeRadius: 0
 --- !u!212 &2066424149
 SpriteRenderer:
@@ -3810,7 +3816,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 19, y: 2}
+  m_Size: {x: 19, y: 4}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1

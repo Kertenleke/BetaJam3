@@ -2,9 +2,10 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 // Oyuncunun kontrol ettiği karakter.
-// - W A S D basılı tutunca piksel piksel yürür (4 yön).
+// - W A S D basılı tutunca piksel piksel yürür (8 yön: iki tuşa birlikte basınca çapraz).
 // - Kartopuna doğru yürürse onu o yöne iter; kartopu kendi çapı kadar yuvarlanır.
-// - BOŞLUK basılıyken kartopunun yanından ters yöne yürürse onu ÇEKER:
+// - Kartopunu çapraz yönde de itip çekebilir.
+// - BOŞLUK basılıyken kartopuna yanından ya da köşesinden değip ondan uzaklaşan yöne yürürse onu ÇEKER:
 //   karakter geri çekilir, kartopu da peşinden kendi çapı kadar (arkada yer azsa açılan boşluk kadar) gelir.
 // - Odunlardan ve oynanabilir alanın (136x70) dışına geçemez.
 // Sahnede sürükleyerek başlangıç yerini ayarlarsın.
@@ -159,7 +160,7 @@ public class Karakter : MonoBehaviour
         // Çekme: tuş basılı + kartopu karakterin tam arkasında (gidiş yönünün tersinde)
         var kb = Keyboard.current;
         if (kb != null && kb[cekmeTusu].isPressed && kartopu != null && !kartopu.Yuvarlaniyor
-            && KartopunaDeger(solAlt - yon) && !KartopunaDeger(solAlt))
+            && !KartopunaDeger(solAlt) && TopaDegiyor() && TopdanUzaklasiyor(yon))
         {
             birikim = 0f;
             Cek(yon);
@@ -170,7 +171,7 @@ public class Karakter : MonoBehaviour
         while (birikim >= 1f)
         {
             birikim -= 1f;
-            if (!BirPikselGit(yon))
+            if (!Adim(yon))
             {
                 birikim = 0f;
                 break;
@@ -183,11 +184,19 @@ public class Karakter : MonoBehaviour
     {
         var kb = Keyboard.current;
         if (kb == null) return Vector2Int.zero;
-        if (kb.wKey.isPressed) return Vector2Int.up;
-        if (kb.sKey.isPressed) return Vector2Int.down;
-        if (kb.aKey.isPressed) return Vector2Int.left;
-        if (kb.dKey.isPressed) return Vector2Int.right;
-        return Vector2Int.zero;
+        // Çapraz da olur: W+D, W+A, S+D, S+A
+        int x = (kb.dKey.isPressed ? 1 : 0) - (kb.aKey.isPressed ? 1 : 0);
+        int y = (kb.wKey.isPressed ? 1 : 0) - (kb.sKey.isPressed ? 1 : 0);
+        return new Vector2Int(x, y);
+    }
+
+    // Bir piksel adım; çaprazda önü kapalıysa duvar boyunca kayar (sadece yatay ya da sadece dikey dener)
+    private bool Adim(Vector2Int yon)
+    {
+        if (yon.x == 0 || yon.y == 0 || SerbestMi(solAlt + yon))
+            return BirPikselGit(yon);
+        if (BirPikselGit(new Vector2Int(yon.x, 0))) return true;
+        return BirPikselGit(new Vector2Int(0, yon.y));
     }
 
     private bool BirPikselGit(Vector2Int yon)
@@ -261,6 +270,24 @@ public class Karakter : MonoBehaviour
                 return;
             }
         }
+    }
+
+    // Karakter kartopuna herhangi bir yerinden (yanından ya da köşesinden) değiyor mu?
+    private bool TopaDegiyor()
+    {
+        for (int dx = -1; dx <= 1; dx++)
+            for (int dy = -1; dy <= 1; dy++)
+                if ((dx != 0 || dy != 0) && KartopunaDeger(solAlt + new Vector2Int(dx, dy)))
+                    return true;
+        return false;
+    }
+
+    // Bu yöne yürümek karakteri kartopundan uzaklaştırıyor mu? (çekme yönü)
+    private bool TopdanUzaklasiyor(Vector2Int yon)
+    {
+        Vector2 kMerkez = (Vector2)solAlt + (Vector2)boyut / 2f;
+        Vector2 fark = kMerkez - (Vector2)kartopu.MerkezPx;
+        return Vector2.Dot(fark, yon) > 0.01f;
     }
 
     private bool SerbestMi(Vector2Int sa)

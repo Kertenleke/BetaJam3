@@ -29,10 +29,10 @@ public class playermovement : MonoBehaviour
     [Tooltip("Her büyümede yarıçap kaç piksel artsın?")]
     public int buyumeMiktari = 1;
     public Color karRengi = Color.white;
-    [Tooltip("Kartopunun kenar rengi (açık zeminde görünsün diye koyu mavi)")]
-    public Color kenarRenk = new Color(0.16f, 0.3f, 0.62f);
-    [Tooltip("Kartopunun altındaki gölgenin rengi (son değer saydamlık)")]
-    public Color golgeRengi = new Color(0.25f, 0.27f, 0.32f, 0.55f);
+    [Tooltip("Kartopunun kenar rengi (açık mavi)")]
+    public Color kenarRenk = new Color(0.62f, 0.8f, 1f);
+    [Tooltip("Kartopunun altındaki yuvarlak çukurun rengi (son değer saydamlık)")]
+    public Color cukurRengi = new Color(0.8f, 0.83f, 0.9f, 0.6f);
 
     [Header("Hareket")]
     [Tooltip("Kayma hızı (piksel / saniye).")]
@@ -101,6 +101,7 @@ public class playermovement : MonoBehaviour
         transform.position = Vector3.MoveTowards(transform.position, hedefPos, (h / pixelsPerUnit) * Time.deltaTime);
 
         IsinKontrol();
+        GolgeyiIsigaGoreKaydir();
     }
 
     // Karakter kartopunu bir yöne iter ya da çeker. Kartopu yuvarlandıysa true döner.
@@ -219,6 +220,12 @@ public class playermovement : MonoBehaviour
             }
             if (c.TryGetComponent(out Hedef h))
             {
+                if (h.Kilitli)
+                {
+                    if (LevelKurucu.Instance != null)
+                        LevelKurucu.Instance.KisaMesaj(LevelKurucu.Instance.yiginGerekliYazisi);
+                    return false;
+                }
                 if (!h.KabulEderMi(Cap))
                 {
                     if (LevelKurucu.Instance != null)
@@ -384,7 +391,23 @@ public class playermovement : MonoBehaviour
     // Kartopunu piksel piksel çizer
     private SpriteRenderer golgeSr;
 
-    // Kartopunun altında, biraz aşağıya taşan yassı gri gölge
+    // Çukur gölge, meşalenin tersi yönüne 2 piksele kadar kayar (ışık konumuna göre değişen gölge)
+    private void GolgeyiIsigaGoreKaydir()
+    {
+        if (golgeSr == null) return;
+        Vector2 kayma = new Vector2(0f, -1f);
+        var isik = Mesale.IsikKaynagi;
+        if (isik != null)
+        {
+            Vector2 fark = (Vector2)(transform.position - isik.position) * pixelsPerUnit;
+            if (fark.sqrMagnitude > 0.01f)
+                kayma = fark.normalized * 2f;
+        }
+        var hedef = new Vector3(Mathf.Round(kayma.x), Mathf.Round(kayma.y), 0f) / pixelsPerUnit;
+        if (golgeSr.transform.localPosition != hedef) golgeSr.transform.localPosition = hedef;
+    }
+
+    // Kartopunun altında yuvarlak gri bir çukur: top kara gömülmüş gibi görünür
     private void GolgeCiz()
     {
         if (pSprite == null) return;
@@ -395,16 +418,19 @@ public class playermovement : MonoBehaviour
             golgeSr = go.AddComponent<SpriteRenderer>();
         }
 
-        int w = Mathf.Max(3, Cap);
-        int h = Mathf.Max(2, Mathf.RoundToInt(Cap / 3f));
-        var tex = new Texture2D(w, h, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
-        var renkler = new Color[w * h];
-        float rx = w / 2f, ry = h / 2f;
-        for (int y = 0; y < h; y++)
-            for (int x = 0; x < w; x++)
+        int k = Cap + 2;                       // topun her yanından 1 piksel taşan yuvarlak
+        var tex = new Texture2D(k, k, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
+        var renkler = new Color[k * k];
+        Color kenar = new Color(cukurRengi.r * 0.88f, cukurRengi.g * 0.88f, cukurRengi.b * 0.88f, Mathf.Min(1f, cukurRengi.a + 0.1f));
+        float r = k / 2f;
+        for (int y = 0; y < k; y++)
+            for (int x = 0; x < k; x++)
             {
-                float dx = (x + 0.5f - rx) / rx, dy = (y + 0.5f - ry) / ry;
-                renkler[y * w + x] = dx * dx + dy * dy <= 1.05f ? golgeRengi : Color.clear;
+                float dx = x + 0.5f - r, dy = y + 0.5f - r;
+                float d2 = dx * dx + dy * dy;
+                if (d2 > r * r) { renkler[y * k + x] = Color.clear; continue; }
+                bool dis = d2 > (r - 1f) * (r - 1f);
+                renkler[y * k + x] = dis ? kenar : cukurRengi;   // dış halka daha koyu: çukur derinliği
             }
         tex.SetPixels(renkler);
         tex.Apply();
@@ -414,10 +440,10 @@ public class playermovement : MonoBehaviour
             Destroy(golgeSr.sprite.texture);
             Destroy(golgeSr.sprite);
         }
-        golgeSr.sprite = Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(0.5f, 0.5f), pixelsPerUnit);
+        golgeSr.sprite = Sprite.Create(tex, new Rect(0, 0, k, k), new Vector2(0.5f, 0.5f), pixelsPerUnit);
         golgeSr.sortingOrder = (sr != null ? sr.sortingOrder : 0) - 1;
-        // Gölge topun alt kenarından biraz aşağı taşsın
-        golgeSr.transform.localPosition = new Vector3(0f, (-yaricap + h / 2f - 1f) / pixelsPerUnit, 0f);
+        // Çukur biraz aşağıda dursun: top içine oturmuş gibi
+        golgeSr.transform.localPosition = new Vector3(0f, -1f / pixelsPerUnit, 0f);
     }
 
     private void TopuCiz()

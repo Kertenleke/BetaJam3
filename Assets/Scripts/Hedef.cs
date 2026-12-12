@@ -14,6 +14,8 @@ public class Hedef : MonoBehaviour
     public Vector2Int boyut = new Vector2Int(9, 9);
     [Tooltip("Kartopunun çapı bundan büyükse kare onu kabul etmez; hiçbir yere sığamıyorsa KAYBETTİN.")]
     public int enBuyukCap = 16;
+    [Tooltip("Açıksa level'deki bütün kar yığınları toplanmadan hedef kilitli kalır (gri görünür)")]
+    public bool yiginlarGerekli = false;
     public int pixelsPerUnit = 1;
     public Color cerceveRengi = new Color(0.55f, 0.85f, 1f);
     public Color icRengi = new Color(0.55f, 0.85f, 1f, 0.18f);
@@ -36,6 +38,18 @@ public class Hedef : MonoBehaviour
     }
 
     public bool KabulEderMi(int cap) => cap <= enBuyukCap;
+
+    // Toplanmamış kar yığını varsa ve bu hedef onları istiyorsa kilitli
+    public bool Kilitli
+    {
+        get
+        {
+            if (!yiginlarGerekli) return false;
+            foreach (var y in KarYigini.Hepsi)
+                if (y != null && y.isActiveAndEnabled) return true;
+            return false;
+        }
+    }
 
     public void LevelTamamla()
     {
@@ -60,6 +74,10 @@ public class Hedef : MonoBehaviour
     private void Update()
     {
         Guncelle();
+        // Kilitliyken gri, açılınca normal renk
+        var sr = GetComponent<SpriteRenderer>();
+        var renk = Application.isPlaying && Kilitli ? new Color(0.45f, 0.45f, 0.5f, 0.8f) : Color.white;
+        if (sr.color != renk) sr.color = renk;
     }
 
     private void Guncelle()
