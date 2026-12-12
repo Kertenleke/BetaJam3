@@ -1,0 +1,8 @@
+Arka plan resimlerini bu klasöre koy (PNG önerilir).
+
+- En iyi sonuç için resmi 160 x 90 piksel çiz.
+- Oyunun oynanan kısmı ortadaki 136 x 70 piksel; kenarlarda soldan/sağdan 12, alttan/üstten 10 piksel boşluk var.
+- Bu klasöre konan resimler kendiliğinden piksel art ayarlarıyla içeri alınır (bulanık olmaz).
+- Sonra Project penceresinde resmi seç ve üst menüden:
+    BetaJam3 > Arka Plan > Seçili Resmi Tüm Levellere Koy
+  (ya da sadece açık sahne için: Seçili Resmi Bu Sahneye Koy)

@@ -6,7 +6,22 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/SampleScene.unity
-    guid: 8c9cfa26abfee488c85f1582747f6a02
+    path: Assets/Scenes/AnaMenu.unity
+    guid: 4deb59d1e07ef0a489d6ddc5d015c047
+  - enabled: 1
+    path: Assets/Scenes/Level1.unity
+    guid: 6bb2a080b43fe9f4495852013429a006
+  - enabled: 1
+    path: Assets/Scenes/Level2.unity
+    guid: 2d678534bc031634497a301f2e5eb8f7
+  - enabled: 1
+    path: Assets/Scenes/Level3.unity
+    guid: 2bf6c0a6705139348adc29c78cd73ba8
+  - enabled: 1
+    path: Assets/Scenes/Level4.unity
+    guid: 9d2fad8ef93574447b7f01c287b23cea
+  - enabled: 1
+    path: Assets/Scenes/Level5.unity
+    guid: a45adc9d7c5677b4bbc4b09c9eed095c
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
