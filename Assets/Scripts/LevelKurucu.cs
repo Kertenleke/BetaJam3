@@ -167,12 +167,32 @@ public class LevelKurucu : MonoBehaviour
         return false;
     }
 
+    // ---------- Kısa uyarı mesajı (ekranın üstünde birkaç saniye) ----------
+
+    private string mesaj;
+    private float mesajBitis;
+
+    public void KisaMesaj(string yazi, float sure = 2.5f)
+    {
+        mesaj = yazi;
+        mesajBitis = Time.time + sure;
+    }
+
     // ---------- Yedek yazılar (yazı objeleri kurulmamışsa) ----------
 
     private GUIStyle stil;
 
     private void OnGUI()
     {
+        if (!string.IsNullOrEmpty(mesaj) && Time.time < mesajBitis && ekran == Ekran.Yok)
+        {
+            if (stil == null)
+                stil = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontStyle = FontStyle.Bold, wordWrap = true };
+            float b = Screen.height / 90f;
+            YaziYaz(new Rect(0, Screen.height * 0.04f, Screen.width, Screen.height * 0.2f), mesaj,
+                Mathf.RoundToInt(5f * b), new Color(1f, 0.85f, 0.4f));
+        }
+
         bool ipucuYedek = ipucuYazisi == null && ekran == Ekran.Yok && !string.IsNullOrEmpty(ipucu);
         bool ekranYedek = ekranPaneli == null && ekran != Ekran.Yok;
         if (!ipucuYedek && !ekranYedek) return;

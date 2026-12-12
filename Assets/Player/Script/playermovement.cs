@@ -217,7 +217,12 @@ public class playermovement : MonoBehaviour
             }
             if (c.TryGetComponent(out Hedef h))
             {
-                if (!h.KabulEderMi(Cap)) return false;
+                if (!h.KabulEderMi(Cap))
+                {
+                    if (LevelKurucu.Instance != null)
+                        LevelKurucu.Instance.KisaMesaj("Kartopu hedefe sığmayacak kadar büyük!\nLazerde biraz küçült.");
+                    return false;
+                }
                 hedef = h;
             }
         }

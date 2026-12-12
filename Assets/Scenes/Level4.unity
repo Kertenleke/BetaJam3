@@ -1126,7 +1126,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hedef
   boyut: {x: 9, y: 9}
-  enBuyukCap: 10
+  enBuyukCap: 20
   pixelsPerUnit: 1
   cerceveRengi: {r: 0.55, g: 0.85, b: 1, a: 1}
   icRengi: {r: 0.55, g: 0.85, b: 1, a: 0.18}

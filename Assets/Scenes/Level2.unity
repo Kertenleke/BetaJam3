@@ -409,7 +409,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: -100
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 7d6d2ab847d84f141a638a148f7e57e0, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -431,7 +431,7 @@ Transform:
   m_GameObject: {fileID: 529083758}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -465,7 +465,7 @@ Transform:
   m_GameObject: {fileID: 593424161}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 51.5, y: 1, z: 0}
+  m_LocalPosition: {x: 49.5, y: 1, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1060,7 +1060,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hedef
   boyut: {x: 9, y: 9}
-  enBuyukCap: 8
+  enBuyukCap: 12
   pixelsPerUnit: 1
   cerceveRengi: {r: 0.55, g: 0.85, b: 1, a: 1}
   icRengi: {r: 0.55, g: 0.85, b: 1, a: 0.18}
@@ -1243,8 +1243,7 @@ MonoBehaviour:
   gozRengi: {r: 0.1, g: 0.1, b: 0.15, a: 1}
   montRengi: {r: 0.2, g: 0.45, b: 0.85, a: 1}
   bacakRengi: {r: 0.2, g: 0.2, b: 0.3, a: 1}
-  tutmaTusu: 1
-  tutarkenRenk: {r: 1, g: 0.85, b: 0.45, a: 1}
+  cekmeTusu: 1
 --- !u!212 &1175462495
 SpriteRenderer:
   serializedVersion: 3

@@ -167,7 +167,7 @@ public static class LevelAraclari
                 new Dik(111, 34, 17, 2), // dar geçit
             },
             hedef = new Dik(64, 48, 9, 9),
-            hedefEnBuyukCap = 8,
+            hedefEnBuyukCap = 12,
             isinlar = new[] { new Dik(75, 0, 3, 34, 0, -1) }, // üst kenardan aşağı, alttaki oduna kadar
             ipucu = "Lazerin üstünde bekle: kartopu küçülür\nAma çok küçülürse erir!\nDar geçitten ancak küçükken geçebilirsin",
         },
@@ -197,7 +197,7 @@ public static class LevelAraclari
                 new Dik(52, 22, 5, 2), // dar geçit
             },
             hedef = new Dik(72, 31, 9, 9),
-            hedefEnBuyukCap = 10,
+            hedefEnBuyukCap = 16,
             isinlar = new[] { new Dik(95, 0, 3, 22, 0, -1) },
             buzlar = new[] { new Dik(36, 56, 60, 8) },
             ipucu = "Buzun üstünde kartopu durmadan kayar!",
@@ -235,7 +235,7 @@ public static class LevelAraclari
                 new Dik(118, 53, 2, 7), // dar geçit
             },
             hedef = new Dik(123, 57, 9, 9),
-            hedefEnBuyukCap = 10,
+            hedefEnBuyukCap = 20,
             isinlar = new[] { new Dik(86, 62, 25, 3, 1, 0) },
             buzlar = new[] { new Dik(88, 40, 30, 8) },
             ipucu = "",
@@ -273,7 +273,7 @@ public static class LevelAraclari
                 new Dik(69, 34, 6, 2), // dar geçit
             },
             hedef = new Dik(89, 22, 9, 9),
-            hedefEnBuyukCap = 10,
+            hedefEnBuyukCap = 20,
             isinlar = new[] { new Dik(69, 42, 14, 3, 1, 0) },
             buzlar = new[] { new Dik(55, 4, 55, 8) },
             yiginlar = new[] { new Dik(110, 40, 5, 5), new Dik(40, 25, 5, 5) },
